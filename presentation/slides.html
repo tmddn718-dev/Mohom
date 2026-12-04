@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>MOHOM UX/UI 개선 제안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+@page{size:1920px 1080px;margin:0}
+:root{--pri:#2339B3;--pl:#E8EDFF;--acc:#4B76EF;--navy:#121D49;--tx:#171B26;--tx2:#667085;--bg:#F5F6F8;--bd:#E4E7EC;--pr:#DC5656;--prl:#FDEDED}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;color:var(--tx);background:#888;letter-spacing:-.01em}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;background:#fff;page-break-after:always;break-after:page}
+.slide.navy{background:var(--navy);color:#fff}
+.sec{position:absolute;left:96px;top:60px;font-size:22px;font-weight:700;letter-spacing:.14em;color:var(--pri)}
+.navy .sec{color:#9DB4FF}
+.h{position:absolute;left:96px;top:104px;width:1560px;font-size:50px;line-height:66px;font-weight:700;letter-spacing:-.025em}
+.pn{position:absolute;left:96px;right:96px;bottom:34px;display:flex;justify-content:space-between;font-size:17px;color:var(--tx2)}
+.navy .pn{color:#8F9BC9}
+.body{position:absolute;left:96px;right:96px;top:262px;bottom:84px}
+.fn{position:absolute;left:96px;right:96px;bottom:64px;font-size:19px;line-height:28px;color:var(--tx2)}
+.navy .fn{color:#9DA9D6}
+/* generic */
+.row{display:flex;gap:28px}.col{display:flex;flex-direction:column}
+.card{background:#fff;border:2px solid var(--bd);border-radius:24px;padding:32px}
+.card.bg{background:var(--bg);border-color:transparent}
+.pill{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:19px;font-size:20px;font-weight:600;background:var(--pl);color:var(--pri)}
+.pill.red{background:var(--prl);color:#B42318}
+.pill.gray{background:#EAECF0;color:#475467}
+.pill.navy{background:var(--navy);color:#fff}
+.lb{font-size:19px;font-weight:700;letter-spacing:.06em;color:var(--tx2);margin-bottom:8px}
+ul.b{list-style:none}ul.b li{position:relative;padding-left:22px;font-size:23px;line-height:34px;margin-bottom:6px}
+ul.b li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--pri)}
+ul.b.sm li{font-size:21px;line-height:30px}ul.b.sm li::before{top:12px}
+.navy ul.b li::before{background:#9DB4FF}
+.ph{display:block;filter:drop-shadow(0 18px 40px rgba(18,29,73,.22))}
+.ph.flat{filter:drop-shadow(0 8px 20px rgba(18,29,73,.16))}
+.asis{border-radius:30px;border:2px solid var(--bd);display:block}
+.chip{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:12px;background:#fff;border:2px solid var(--bd);font-size:21px;font-weight:600;color:#344054}
+.chip.b{background:var(--pl);border-color:var(--pl);color:var(--pri)}
+.chip.g{background:var(--bg);border-color:var(--bg)}
+.num{width:44px;height:44px;border-radius:50%;background:var(--pr);color:#fff;font-weight:700;font-size:22px;display:grid;place-items:center;position:absolute;box-shadow:0 0 0 4px #fff}
+.num.bl{background:var(--pri)}
+table.t{border-collapse:collapse;width:100%;font-size:21px}
+table.t th{background:var(--bg);text-align:left;padding:12px 16px;font-weight:700;color:#475467;font-size:19px}
+table.t td{padding:12px 16px;border-bottom:2px solid var(--bd);line-height:30px}
+.up{color:var(--pri);font-weight:700}.dn{color:var(--pri);font-weight:700}
+.ph-box{border:3px dashed #7F93E8;border-radius:24px;display:grid;place-items:center;text-align:center;color:#B9C6FF;font-size:26px;font-weight:600;line-height:40px}
+.arrow{font-size:44px;color:var(--tx2);align-self:center}
+.big{font-size:30px;line-height:44px;font-weight:600}
+/* ds comps */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 30px;border-radius:14px;font-size:22px;font-weight:600}
+.btn.p{background:#2540C4;color:#fff}.btn.s{background:#EEF2FF;color:#2540C4}.btn.o{border:2px solid #D1D5DF;color:#111827}.btn.t{color:#2540C4}
+.bdg{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;font-size:18px;font-weight:600}
+.bdg.b0{background:#F1F3F6;color:#4B5563}.bdg.b1{background:#EEF2FF;color:#2540C4}.bdg.b2{background:#17256F;color:#fff}.bdg.ok{background:#F0FDF4;color:#15803D}
+.sw{width:88px;height:88px;border-radius:18px;display:flex;align-items:flex-end;padding:8px;font-size:14px;font-weight:600;line-height:16px}
+.task{width:178px;height:150px;border:2px solid #E5E8EF;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:20px;font-weight:600}
+.task i{width:56px;height:56px;border-radius:16px;background:#EEF2FF;display:block}
+.pcard{border:3px solid #2540C4;background:#EEF2FF;border-radius:22px;padding:22px 24px;width:100%}
+.mini td{padding:9px 14px;font-size:19px}
+</style>
+</head>
+<body>
+
+<!-- ============ 01 COVER ============ -->
+<section class="slide navy" id="s1">
+  <div style="position:absolute;left:96px;top:120px;font-size:24px;font-weight:700;letter-spacing:.16em;color:#9DB4FF">MOHOM UX/UI IMPROVEMENT</div>
+  <div style="position:absolute;left:96px;top:300px;font-size:100px;line-height:128px;font-weight:800;letter-spacing:-.035em">보험설계사의 업무에<br>더 가까워지는 모홈</div>
+  <div style="position:absolute;left:96px;top:600px;width:820px;font-size:31px;line-height:48px;color:#C8D2F5">업무 접근성과 AI 활용 경험,<br>프리미엄 구독 경험을 중심으로 한 UX/UI 개선 제안</div>
+  <div style="position:absolute;left:96px;bottom:100px;font-size:24px;line-height:40px;color:#9DA9D6"><b style="color:#fff;font-weight:600">Product Design Proposal</b><br>Designer. [이름] &nbsp;·&nbsp; 2026.12</div>
+  <img class="ph" src="assets/tobe-res.png" style="position:absolute;left:1000px;top:250px;height:700px;opacity:.9">
+  <img class="ph" src="assets/tobe-home.png" style="position:absolute;left:1180px;top:100px;height:900px">
+  <img class="ph" src="assets/tobe-aianswer.png" style="position:absolute;left:1560px;top:280px;height:720px">
+</section>
+
+<!-- ============ 02 SERVICE ============ -->
+<section class="slide" id="s2">
+  <div class="sec">01 — SERVICE UNDERSTANDING</div>
+  <div class="h">모홈은 보험설계사의 영업 활동을 지원하는 플랫폼입니다.</div>
+  <div class="body">
+    <div class="big" style="color:var(--tx2);font-size:25px;line-height:38px;margin-bottom:30px">고객 관리, 보험 상담, 영업 자료 탐색, 전문 지식 확보, 부가수입 활동을 지원하는 서비스</div>
+    <div class="row" style="gap:20px;height:470px">
+      <div class="card bg" style="flex:1"><span class="pill">고객 관리</span><ul class="b sm" style="margin-top:22px"><li>내 고객</li><li>내 홈페이지</li><li>홈페이지 설정</li><li>빠른 공유</li></ul></div>
+      <div class="card bg" style="flex:1"><span class="pill">영업 지원</span><ul class="b sm" style="margin-top:22px"><li>보험금 청구</li><li>고지사항 확인</li><li>보험조회·분석</li><li>메디컬 보장분석</li><li>AI 질병예측</li></ul></div>
+      <div class="card bg" style="flex:1"><span class="pill">정보·지식</span><ul class="b sm" style="margin-top:22px"><li>영업자료·데일리뉴스</li><li>약관 통합검색</li><li>보험료 비교</li><li>아카데미·커뮤니티</li></ul></div>
+      <div class="card" style="flex:1;border-color:var(--pri);background:var(--pl)"><span class="pill navy">AI</span><ul class="b sm" style="margin-top:22px"><li>보험 관련 질의응답</li><li>AI 보험 탐색</li></ul></div>
+      <div class="card bg" style="flex:1"><span class="pill gray">비즈니스</span><ul class="b sm" style="margin-top:22px"><li>프리미엄·프리미엄+</li><li>자동차 다이렉트</li><li>DB 플랫폼</li><li>제휴 서비스</li></ul></div>
+    </div>
+    <div style="margin-top:26px;background:var(--navy);color:#fff;border-radius:20px;padding:24px 36px;font-size:27px;line-height:40px;font-weight:600"><span style="color:#9DB4FF;font-weight:700;margin-right:16px">KEY INSIGHT</span>단일 기능이 아니라, 보험설계사의 여러 업무를 지원하는 복합 플랫폼입니다.</div>
+  </div>
+  <div class="fn" style="bottom:48px">※ 앱 화면과 공식 서비스 소개를 기준으로 기능을 5개 영역으로 분류했습니다.</div>
+  <div class="pn"><span>MOHOM UX/UI 개선 제안</span><span>02</span></div>
+</section>
+
+<!-- ============ 03 USER ============ -->
+<section class="slide" id="s3">
+  <div class="sec">02 — USER UNDERSTANDING</div>
+  <div class="h">보험설계사에게 중요한 건 정보를 찾는 일보다<br>상담과 영업 업무를 끝내는 일입니다.</div>
+  <div class="body" style="top:290px">
+    <div class="row" style="gap:20px;height:430px">
+      <div class="card bg" style="flex:1"><span class="pill">상담 전</span><ul class="b sm" style="margin-top:18px"><li>고객 정보 확인</li><li>상품·약관 탐색</li><li>보험료 비교</li><li>상담 자료 준비</li></ul><div class="lb" style="margin-top:14px">연결되는 모홈 기능</div><div class="row" style="gap:8px;flex-wrap:wrap"><span class="chip b" style="height:40px;font-size:19px">내 고객</span><span class="chip b" style="height:40px;font-size:19px">약관 검색</span><span class="chip b" style="height:40px;font-size:19px">보험료 비교</span></div></div>
+      <div class="arrow">›</div>
+      <div class="card bg" style="flex:1"><span class="pill">상담 중</span><ul class="b sm" style="margin-top:18px"><li>고객 질문 대응</li><li>보장 내용 확인</li><li>고지사항 확인</li><li>상품 정보 비교·설명</li></ul><div class="lb" style="margin-top:14px">연결되는 모홈 기능</div><div class="row" style="gap:8px;flex-wrap:wrap"><span class="chip b" style="height:40px;font-size:19px">모홈 AI</span><span class="chip b" style="height:40px;font-size:19px">보험조회·분석</span><span class="chip b" style="height:40px;font-size:19px">고지사항 확인</span></div></div>
+      <div class="arrow">›</div>
+      <div class="card bg" style="flex:1"><span class="pill">상담 후</span><ul class="b sm" style="margin-top:18px"><li>고객 정보 관리</li><li>보험금 청구 지원</li><li>사후관리</li><li>고객에게 콘텐츠 공유</li></ul><div class="lb" style="margin-top:14px">연결되는 모홈 기능</div><div class="row" style="gap:8px;flex-wrap:wrap"><span class="chip b" style="height:40px;font-size:19px">보험금 청구</span><span class="chip b" style="height:40px;font-size:19px">내 홈페이지</span><span class="chip b" style="height:40px;font-size:19px">빠른 공유</span></div></div>
+    </div>
+    <div style="margin-top:24px;font-size:23px;line-height:34px"><b style="color:var(--pri)">니즈 가설</b> &nbsp;필요한 기능을 빠르게 찾고 · 정확한 정보를 확인하고 · 반복 업무를 효율적으로 처리하고 · 유료 서비스가 업무에 어떤 도움이 되는지 알고 싶다.</div>
+    <div style="margin-top:18px;background:var(--navy);color:#fff;border-radius:20px;padding:20px 32px;font-size:25px;font-weight:600"><span style="color:#9DB4FF;margin-right:14px">KEY INSIGHT</span>업무 목적을 중심으로 서비스 접근 구조를 설계해야 합니다.</div>
+  </div>
+  <div class="fn" style="bottom:48px">※ 실제 보험설계사 인터뷰 결과가 아니라, 서비스 기능과 일반적인 보험설계사 업무를 바탕으로 정리한 가설입니다.</div>
+  <div class="pn"><span>MOHOM UX/UI 개선 제안</span><span>03</span></div>
+</section>
+
+<!-- ============ 04 AS-IS ============ -->
+<section class="slide" id="s4">
+  <div class="sec">03 — UX AUDIT</div>
+  <div class="h">다양한 기능을 제공하고 있지만,<br>업무 목적에 따른 정보 위계는 더 명확해질 수 있습니다.</div>
+  <div class="body" style="top:290px">
+    <div class="row" style="gap:28px">
+      <div class="col" style="flex:1">
+        <div style="position:relative;height:420px;overflow:hidden;border-radius:26px"><img class="asis" src="assets/asis-home.jpg" style="width:100%"><span class="num" style="left:10px;top:150px">1</span><span class="num" style="left:10px;top:310px">2</span></div>
+        <div style="font-size:26px;font-weight:700;margin:16px 0 6px">홈</div>
+        <div style="font-size:19px;line-height:28px;color:#475467"><b style="color:#B42318">1</b> 크기가 다른 배너가 세로로 이어짐<br><b style="color:#B42318">2</b> 하단 고정 CTA가 콘텐츠를 가림</div>
+      </div>
+      <div class="col" style="flex:1">
+        <div style="position:relative;height:420px;overflow:hidden;border-radius:26px"><img class="asis" src="assets/asis-menu.jpg" style="width:100%"><span class="num" style="left:10px;top:150px">1</span><span class="num" style="left:10px;top:335px">2</span></div>
+        <div style="font-size:26px;font-weight:700;margin:16px 0 6px">메뉴</div>
+        <div style="font-size:19px;line-height:28px;color:#475467"><b style="color:#B42318">1</b> 내 홈페이지가 두 위치에 노출<br><b style="color:#B42318">2</b> 긴 세로 목록, 분류 기준이 섞임</div>
+      </div>
+      <div class="col" style="flex:1">
+        <div style="position:relative;height:420px;overflow:hidden;border-radius:26px"><img class="asis" src="assets/asis-ai.jpg" style="width:100%"><span class="num" style="left:10px;top:78px">1</span><span class="num" style="left:10px;top:215px">2</span></div>
+        <div style="font-size:26px;font-weight:700;margin:16px 0 6px">AI</div>
+        <div style="font-size:19px;line-height:28px;color:#475467"><b style="color:#B42318">1</b> 안내 툴팁이 AI 심볼과 겹침<br><b style="color:#B42318">2</b> 업무 목적별 진입 없이 질문부터 시작</div>
+      </div>
+      <div class="col" style="flex:1">
+        <div style="position:relative;height:420px;overflow:hidden;border-radius:26px"><img class="asis" src="assets/asis-premium.jpg" style="width:100%;margin-top:-80px"><span class="num" style="left:10px;top:25px">1</span><span class="num" style="left:10px;top:325px">2</span></div>
+        <div style="font-size:26px;font-weight:700;margin:16px 0 6px">프리미엄</div>
+        <div style="font-size:19px;line-height:28px;color:#475467"><b style="color:#B42318">1</b> 내 홈페이지 혜택을 사례로 설명<br><b style="color:#B42318">2</b> 고정 CTA가 하단 설명을 가림</div>
+      </div>
+    </div>
+    <div style="margin-top:22px;display:flex;gap:16px;align-items:center;font-size:21px"><span class="pill">강점</span><span>풍부한 업무 기능 · 전문 콘텐츠 · 일관된 블루 브랜드 · AI 진입점 · 개인 홈페이지</span></div>
+  </div>
+  <div class="fn" style="bottom:48px">※ 신규 베이직 계정에서 직접 관찰한 사실입니다. 사용자에게 미치는 영향은 가설이며 개인정보는 마스킹했습니다.</div>
+  <div class="pn"><span>MOHOM UX/UI 개선 제안</span><span>04</span></div>
+</section>
+
+<!-- ============ 05 PROBLEM ============ -->
+<section class="slide" id="s5">
+  <div class="sec">04 — PROBLEM DEFINITION</div>
+  <div class="h">기능의 부족보다<br>필요한 기능을 발견하고 활용하는 경험에 집중했습니다.</div>
+  <div class="body" style="top:290px">
+    <div class="row" style="gap:24px;height:640px">
+      <div class="card bg col" style="flex:1;padding:34px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="pill">업무 도구 접근성</span><span style="font-size:54px;font-weight:800;color:#7388DD">01</span></div>
+        <div class="lb" style="margin-top:20px">OBSERVATION</div><div style="font-size:22px;line-height:33px">주요 영업 도구가 메뉴와 여러 배너에 분산되어 있다.</div>
+        <div class="lb" style="margin-top:18px">HYPOTHESIS</div><div style="font-size:22px;line-height:33px">특정 업무를 수행할 때 필요한 기능을 찾는 탐색 비용이 발생할 수 있다.</div>
+        <div style="margin-top:auto;background:#fff;border-radius:16px;padding:20px 22px;font-size:23px;line-height:34px;font-weight:600;color:var(--pri)">어떻게 하면 필요한 영업 도구에 더 빠르게 접근할 수 있을까?</div>
+      </div>
+      <div class="card bg col" style="flex:1;padding:34px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="pill">AI 활용 맥락</span><span style="font-size:54px;font-weight:800;color:#7388DD">02</span></div>
+        <div class="lb" style="margin-top:20px">OBSERVATION</div><div style="font-size:22px;line-height:33px">AI 질문 입력과 추천 질문이 제공된다.</div>
+        <div class="lb" style="margin-top:18px">HYPOTHESIS</div><div style="font-size:22px;line-height:33px">업무 목적별 활용 방법을 보여주면 첫 질문을 시작하기 쉬워질 수 있다.</div>
+        <div style="margin-top:auto;background:#fff;border-radius:16px;padding:20px 22px;font-size:23px;line-height:34px;font-weight:600;color:var(--pri)">어떻게 하면 AI를 질의응답에서 영업 업무 지원으로 연결할 수 있을까?</div>
+      </div>
+      <div class="card bg col" style="flex:1;padding:34px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="pill">프리미엄 가치 전달</span><span style="font-size:54px;font-weight:800;color:#7388DD">03</span></div>
+        <div class="lb" style="margin-top:20px">OBSERVATION</div><div style="font-size:22px;line-height:33px">구독 CTA와 혜택 소개 콘텐츠가 제공된다.</div>
+        <div class="lb" style="margin-top:18px">HYPOTHESIS</div><div style="font-size:22px;line-height:33px">필요한 기능과 구독 혜택을 연결하면 유료 서비스의 가치를 이해하기 쉬워질 수 있다.</div>
+        <div style="margin-top:auto;background:#fff;border-radius:16px;padding:20px 22px;font-size:23px;line-height:34px;font-weight:600;color:var(--pri)">어떻게 하면 업무 흐름을 방해하지 않고 프리미엄의 가치를 전달할 수 있을까?</div>
+      </div>
+    </div>
+  </div>
+  <div class="pn"><span>MOHOM UX/UI 개선 제안</span><span>05</span></div>
+</section>
+
+<!-- ============ 06 STRATEGY ============ -->
+<section class="slide" id="s6">
+  <div class="sec">05 — DESIGN STRATEGY</div>
+  <div class="h">업무 접근성, AI 활용성, 프리미엄 가치 전달을<br>중심으로 개선합니다.</div>
+  <div class="body" style="top:290px">
+    <div class="row" style="gap:24px;height:560px">
+      <div class="card col" style="flex:1;padding:38px"><div style="font-size:64px;font-weight:800;color:var(--pri)">01</div><div style="font-size:38px;font-weight:800;margin:6px 0 4px">Work-first</div><div style="font-size:23px;color:var(--tx2);margin-bottom:22px">업무 중심의 정보 구조</div>
+        <ul class="b sm"><li>주요 영업 도구를 홈 상단에 배치</li><li>업무 목적별 기능 분류</li><li>콘텐츠와 홍보 영역의 위계 정리</li><li>반복 사용 기능의 접근성 강화</li></ul></div>
+      <div class="card col" style="flex:1;padding:38px"><div style="font-size:64px;font-weight:800;color:var(--pri)">02</div><div style="font-size:38px;font-weight:800;margin:6px 0 4px">Contextual AI</div><div style="font-size:23px;color:var(--tx2);margin-bottom:22px">업무 맥락에 연결되는 AI</div>
+        <ul class="b sm"><li>업무 목적별 빠른 진입과 추천 질문</li><li>보험 상품 탐색 진입점 명확화</li><li>답변 출처·기준일 표시 검토</li><li>AI 사용량과 한도 안내</li></ul></div>
+      <div class="card col" style="flex:1;padding:38px"><div style="font-size:64px;font-weight:800;color:var(--pri)">03</div><div style="font-size:38px;font-weight:800;margin:6px 0 4px">Value-driven Premium</div><div style="font-size:23px;color:var(--tx2);margin-bottom:22px">가치 중심의 구독 경험</div>
+        <ul class="b sm"><li>기능 접근 시점의 맥락형 제안</li><li>요금제별 혜택·가격 비교</li><li>무료 체험과 결제 조건 명확화</li><li>콘텐츠를 가리지 않는 구독 UI</li></ul></div>
+    </div>
+    <div style="margin-top:24px;background:var(--navy);color:#fff;border-radius:20px;padding:24px 36px;display:flex;gap:56px;align-items:center;font-size:30px;font-weight:700"><span style="font-size:19px;letter-spacing:.14em;color:#9DB4FF">DESIGN PRINCIPLES</span><span>Find Faster</span><span>Work Smarter</span><span>Understand Clearly</span></div>
+  </div>
+  <div class="pn"><span>MOHOM UX/UI 개선 제안</span><span>06</span></div>
+</section>
+
+<!-- ============ 07 IA ============ -->
+<section class="slide" id="s7">
+  <div class="sec">06 — INFORMATION ARCHITECTURE</div>
+  <div class="h">기존 기능을 유지하면서<br>업무 목적에 따른 접근 구조를 재정리했습니다.</div>
+  <div class="body" style="top:290px">
+    <div style="display:grid;grid-template-columns:150px 1fr 60px 1fr;gap:0 18px;align-items:center;font-size:20px">
+      <div></div><div class="lb" style="margin:0 0 10px"><span class="pill red">AS-IS</span></div><div></div><div class="lb" style="margin:0 0 10px"><span class="pill">TO-BE 제안</span></div>
+
+      <div style="font-size:28px;font-weight:800">홈</div>
+      <div class="card bg" style="padding:20px;display:flex;flex-wrap:wrap;gap:10px"><span class="chip g">데일리뉴스</span><span class="chip g">AI 홍보</span><span class="chip g">제휴 배너</span><span class="chip g">영업자료</span><span class="chip g">프리미엄 홍보</span><span class="chip g">영업 도구 배너</span></div>
+      <div class="arrow" style="text-align:center">→</div>
+      <div class="card" style="padding:20px;display:flex;flex-wrap:wrap;gap:10px;border-color:var(--pri)"><span class="chip b">주요 영업 도구</span><span class="chip b">모홈 AI</span><span class="chip b">영업 인사이트</span><span class="chip b">데일리뉴스</span><span class="chip b">멤버십 안내</span><span class="chip">제휴·이벤트</span></div>
+
+      <div style="font-size:28px;font-weight:800;padding-top:22px">메뉴</div>
+      <div class="card bg" style="padding:20px;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px"><span class="chip g">My 메뉴</span><span class="chip g">부가수입</span><span class="chip g">영업 Tool</span><span class="chip g">DB</span><span class="chip g">지식센터</span><span class="chip g">기타</span></div>
+      <div class="arrow" style="text-align:center;margin-top:22px">→</div>
+      <div class="card" style="padding:20px;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;border-color:var(--pri)"><span class="chip b">고객 관리</span><span class="chip b">보험 상담·분석</span><span class="chip b">고객 지원</span><span class="chip b">영업·브랜딩</span><span class="chip">부가수입</span><span class="chip b">서비스 관리</span><span class="chip b">기능 검색</span></div>
+
+      <div style="font-size:28px;font-weight:800;padding-top:22px">AI</div>
+      <div class="card bg" style="padding:20px;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px"><span class="chip g">자유 질문</span><span class="chip g">추천 질문</span><span class="chip g">모델 선택</span></div>
+      <div class="arrow" style="text-align:center;margin-top:22px">→</div>
+      <div class="card" style="padding:20px;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;border-color:var(--pri)"><span class="chip b">업무별 빠른 진입</span><span class="chip">추천 질문</span><span class="chip b">사용량·한도 안내</span><span class="chip">모델 표시</span></div>
+
+      <div style="font-size:28px;font-weight:800;padding-top:22px">자료실</div>
+      <div class="card bg" style="padding:20px;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px"><span class="chip g">인기</span><span class="chip g">영업자료</span><span class="chip g">데일리 뉴스</span><span class="chip g">블로그</span></div>
+      <div class="arrow" style="text-align:center;margin-top:22px">→</div>
+      <div class="card" style="padding:20px;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;border-color:var(--pri)"><span class="chip">전체·영업자료</span><span class="chip b">카드뉴스 탭 추가</span><span class="chip">데일리뉴스·블로그</span><span class="chip b">잠금·등급 표시</span></div>
+    </div>
+    <div style="margin-top:26px;font-size:21px;line-height:32px;color:#475467"><b style="color:var(--tx)">Design Decision</b> &nbsp;하단 5개 탭 구조 유지(학습 비용 최소화) · 기능 제거 없이 접근 경로만 개선 · AI 중앙 진입점 유지 · <span style="color:var(--pri);font-weight:700">파란색</span> = 변경된 구조</div>
+  </div>
+  <div class="pn"><span>MOHOM UX/UI 개선 제안</span><span>07</span></div>
+</section>
+
+<!-- ============ 08 DESIGN SYSTEM ============ -->
+<section class="slide" id="s8">
+  <div class="sec">07 — DESIGN SYSTEM</div>
+  <div class="h">기존 브랜드 정체성을 유지하면서<br>일관되고 확장 가능한 UI 체계를 설계했습니다.</div>
+  <div class="body" style="top:290px">
+    <div class="row" style="gap:40px;height:640px">
+      <div class="col" style="width:640px;gap:22px">
+        <div><div class="lb">COLOR TOKENS</div><div class="row" style="gap:10px"><div class="sw" style="background:#2540C4;color:#fff">blue-700<br>Primary</div><div class="sw" style="background:#3454E8;color:#fff">blue-600</div><div class="sw" style="background:#EEF2FF;color:#2540C4">blue-50</div><div class="sw" style="background:#17256F;color:#fff">blue-900</div><div class="sw" style="background:#111827;color:#fff">n-900<br>Text</div><div class="sw" style="background:#F8F9FC;color:#667085;border:2px solid #E5E8EF">n-50<br>Canvas</div></div></div>
+        <div><div class="lb">TYPOGRAPHY · Pretendard</div><div style="font-size:34px;font-weight:700;line-height:44px">Heading 24 / Bold</div><div style="font-size:22px;font-weight:600;line-height:32px">Title 16–18 / SemiBold</div><div style="font-size:20px;line-height:30px;color:#4B5563">Body 14–16 / Regular · Label 12–14 / SemiBold</div></div>
+        <div><div class="lb">SPACING · RADIUS · TOUCH</div><div style="font-size:21px;line-height:32px;color:#344054">4px 기반 간격 · 화면 여백 20 · 카드 반경 16 · 버튼 반경 12 · 터치 영역 44px 이상 · 아이콘 Lucide(선 2)</div></div>
+        <div><div class="lb">COMPONENT STATES</div><div class="row" style="gap:8px;flex-wrap:wrap"><span class="chip g">Default</span><span class="chip g">Pressed</span><span class="chip g">Focused</span><span class="chip g">Selected</span><span class="chip g">Disabled</span><span class="chip g">Loading</span><span class="chip g">Error</span></div></div>
+      </div>
+      <div class="card bg col" style="flex:1;padding:30px;gap:22px">
+        <div class="lb" style="margin:0">프로토타입에 실제 사용된 컴포넌트</div>
+        <div class="row" style="gap:12px;align-items:center;flex-wrap:wrap"><span class="btn p">Primary</span><span class="btn s">Secondary</span><span class="btn o">Outline</span><span class="btn t">Text</span></div>
+        <div class="row" style="gap:10px;align-items:center"><span class="bdg b0">베이직</span><span class="bdg b1">프리미엄</span><span class="bdg b2">프리미엄+</span><span class="bdg b1">NEW</span><span class="bdg ok">무료</span></div>
+        <div class="row" style="gap:14px"><div class="task"><i></i>내 고객</div><div class="task"><i></i>보험금 청구</div><div class="task"><i></i>보험료 비교</div>
+          <div style="flex:1;background:#fff;border:2px solid #E5E8EF;border-radius:20px;padding:18px 20px"><div style="font-size:18px;color:#4B5563;margin-bottom:10px">이번 달 AI Plus 남은 질문 <b style="color:#111">5회</b></div><div style="height:8px;border-radius:4px;background:#E5E8EF"><div style="width:33%;height:100%;border-radius:4px;background:#2540C4"></div></div></div></div>
+        <div class="pcard"><div style="display:flex;justify-content:space-between;font-size:23px;font-weight:700"><span>● 프리미엄</span><span>월 9,900원</span></div><div style="font-size:19px;color:#4B5563;margin-top:6px">모홈 AI Plus 월 15회 · 영업자료 전체 · 내 홈페이지</div></div>
+        <div class="row" style="gap:10px"><span class="chip b">전체</span><span class="chip g">영업자료</span><span class="chip g">데일리뉴스</span><span class="chip g">카드뉴스</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="fn" style="bottom:46px">※ 공식 브랜드 가이드가 아닌 기존 화면을 참고한 제안 토큰입니다. 전체 명세는 Appendix A03.</div>
+  <div class="pn"><span>MOHOM UX/UI 개선 제안</span><span>08</span></div>
+</section>
+
+<!-- ============ 09 HOME ============ -->
+<section class="slide" id="s9">
+  <div class="sec">08 — DESIGN SOLUTION / HOME</div>
+  <div class="h">홈을 콘텐츠 탐색 중심에서<br>업무를 시작할 수 있는 공간으로 개선했습니다.</div>
+  <div class="body" style="top:270px">
+    <div class="row" style="gap:36px;align-items:flex-start">
+      <div class="col" style="align-items:center;width:300px"><span class="pill red" style="margin-bottom:14px">AS-IS</span><div style="width:300px;height:660px;overflow:hidden;border-radius:30px"><img class="asis" src="assets/asis-home.jpg" style="width:300px"></div></div>
+      <div class="arrow" style="margin-top:300px">→</div>
+      <div class="col" style="align-items:center"><span class="pill" style="margin-bottom:14px">TO-BE</span><img class="ph" src="assets/tobe-home.png" style="height:690px"></div>
+      <div class="col" style="align-items:center"><span class="pill" style="margin-bottom:14px">TO-BE · 스크롤</span><img class="ph" src="assets/tobe-home2.png" style="height:690px"></div>
+      <div class="col" style="flex:1;gap:14px;padding-left:10px;padding-top:50px">
+        <div style="display:flex;gap:16px"><span class="pill navy" style="flex:none;width:44px;justify-content:center;padding:0">1</span><div><b style="font-size:25px">주요 영업 도구를 상단에</b><div style="font-size:20px;line-height:30px;color:#475467">3×2 그리드, 아이콘+기능명</div></div></div>
+        <div style="display:flex;gap:16px"><span class="pill navy" style="flex:none;width:44px;justify-content:center;padding:0">2</span><div><b style="font-size:25px">기능·콘텐츠·홍보 구분</b><div style="font-size:20px;line-height:30px;color:#475467">섹션 제목과 카드 규격 통일</div></div></div>
+        <div style="display:flex;gap:16px"><span class="pill navy" style="flex:none;width:44px;justify-content:center;padding:0">3</span><div><b style="font-size:25px">AI는 업무 질문으로 연결</b><div style="font-size:20px;line-height:30px;color:#475467">실제 상담 질문을 칩으로 제안</div></div></div>
+        <div style="display:flex;gap:16px"><span class="pill navy" style="flex:none;width:44px;justify-content:center;padding:0">4</span><div><b style="font-size:25px">구독 안내가 콘텐츠를 안 가림</b><div style="font-size:20px;line-height:30px;color:#475467">고정 배너 대신 멤버십 카드</div></div></div>
+        <div style="margin-top:10px;background:var(--pl);border-radius:16px;padding:16px 20px;font-size:19px;line-height:28px;color:var(--pri);font-weight:600">기대: 기능 발견율·진입 시간·정보 이해도 개선 가능성 (검증 필요)</div>
+      </div>
+    </div>
+  </div>
+  <div class="pn"><span>MOHOM UX/UI 개선 제안</span><span>09</span></div>
+</section>
+
+<!-- ============ 10 AI ============ -->
+<section class="slide" id="s10">
+  <div class="sec">09 — DESIGN SOLUTION / AI</div>
+  <div class="h">보험 질문을 넘어<br>실제 상담 준비로 이어지는 AI 경험을 제안합니다.</div>
+  <div class="body" style="top:270px">
+    <div class="row" style="gap:20px;align-items:flex-start">
+      <div class="col" style="align-items:center"><span class="pill" style="margin-bottom:12px">① 업무 목적으로 진입</span><img class="ph" src="assets/tobe-ai.png" style="height:640px"></div>
+      <div class="arrow" style="margin-top:290px">›</div>
+      <div class="col" style="align-items:center"><span class="pill" style="margin-bottom:12px">② 답변 + 한계 안내</span><img class="ph" src="assets/tobe-aianswer.png" style="height:640px"></div>
+      <div class="arrow" style="margin-top:290px">›</div>
+      <div class="col" style="align-items:center"><span class="pill" style="margin-bottom:12px">③ 한도 도달 → 안내</span><img class="ph" src="assets/tobe-ailimit.png" style="height:640px"></div>
+      <div class="col" style="flex:1;gap:16px;padding-left:24px">
+        <div class="card bg" style="padding:22px 24px"><span class="pill red" style="height:32px;font-size:18px">AS-IS</span><div style="font-size:21px;line-height:31px;margin-top:10px;color:#475467">자유 질문 · 추천 질문 · 모델 선택 · 보험 탐색 안내</div></div>
+        <div class="card" style="padding:22px 24px;border-color:var(--pri)"><span class="pill" style="height:32px;font-size:18px">TO-BE</span>
+          <ul class="b sm" style="margin-top:10px"><li style="font-size:20px;line-height:29px">상품 비교·약관 검색·고객 조회 <b>빠른 진입</b></li><li style="font-size:20px;line-height:29px">실제 업무 질문 예시 제안</li><li style="font-size:20px;line-height:29px">답변의 한계와 <b>공식 자료 확인</b> 안내</li><li style="font-size:20px;line-height:29px">남은 횟수와 한도 도달 시 <b>비차단 안내</b></li></ul></div>
+        <div style="font-size:19px;line-height:28px;color:#475467"><b style="color:var(--tx)">시나리오</b> 간병인 보험 질문 → 상품 비교 선택 → 답변·근거 확인 → 상담 준비</div>
+      </div>
+    </div>
+  </div>
+  <div class="fn" style="bottom:46px">※ UX 개선 제안입니다. 답변 출처·기준일 표시와 관련 도구 이동은 제안 사항으로 프로토타입에는 구현하지 않았고, 기술 지원 여부 확인이 필요합니다. 응답은 샘플입니다.</div>
+  <div class="pn"><span>MOHOM UX/UI 개선 제안</span><span>10</span></div>
+</section>
+
+<!-- ============ 11 PREMIUM ============ -->
+<section class="slide" id="s11">
+  <div class="sec">10 — DESIGN SOLUTION / PREMIUM</div>
+  <div class="h">반복적인 구독 홍보보다<br>업무에 필요한 순간에 가치를 전달합니다.</div>
+  <div class="body" style="top:270px">
+    <div class="row" style="gap:24px;align-items:flex-start">
+      <div class="col" style="align-items:center;width:290px"><span class="pill red" style="margin-bottom:12px">AS-IS</span><div style="width:290px;height:640px;overflow:hidden;border-radius:28px"><img class="asis" src="assets/asis-home.jpg" style="width:290px;margin-top:-240px"></div><div style="font-size:18px;line-height:26px;color:#475467;margin-top:10px;text-align:center">하단 고정 구독 배너</div></div>
+      <div class="arrow" style="margin-top:290px">→</div>
+      <div class="col" style="align-items:center"><span class="pill" style="margin-bottom:12px">잠긴 자료를 열 때</span><img class="ph" src="assets/tobe-sheet.png" style="height:640px"></div>
+      <div class="col" style="align-items:center"><span class="pill" style="margin-bottom:12px">내 업무량으로 비교</span><img class="ph" src="assets/tobe-sheetcalc.png" style="height:640px"></div>
+      <div class="col" style="flex:1;gap:16px;padding-left:16px">
+        <div class="card bg" style="padding:20px 24px"><div class="lb" style="margin-bottom:6px">USER FLOW</div><div style="font-size:21px;line-height:32px;font-weight:600">유료 기능 발견 → 가치 확인 → 요금제·조건 비교 → 무료 체험/구독</div></div>
+        <div class="card" style="padding:20px 24px;border-color:var(--pri)"><div class="lb" style="margin-bottom:6px">TRANSPARENT SUBSCRIPTION</div><ul class="b sm"><li style="font-size:20px;line-height:29px">가격·결제 주기(월/연) 비교</li><li style="font-size:20px;line-height:29px">7일 무료 체험 후 결제 시작</li><li style="font-size:20px;line-height:29px">사용량 기반 요금 비교 계산기</li><li style="font-size:20px;line-height:29px">이용약관·최신 요금 확인 안내</li></ul></div>
+        <div style="font-size:19px;line-height:28px;color:#475467"><b style="color:var(--tx)">Business</b> 기존 구독 배너는 노출·클릭·퍼널 데이터를 확인한 뒤 대체 효과를 비교합니다. 단순 제거하지 않습니다.</div>
+      </div>
+    </div>
+  </div>
+  <div class="fn" style="bottom:46px">※ 요금은 공식 공개 요금표 기준(프리미엄 월 9,900원 · 프리미엄+ 월 39,600원, 2026.12 확인)이며 변경될 수 있습니다. 결제·제공 정책은 내부 확인이 필요합니다.</div>
+  <div class="pn"><span>MOHOM UX/UI 개선 제안</span><span>11</span></div>
+</section>
+
+<!-- ============ 12 PROTOTYPE ============ -->
+<section class="slide navy" id="s12">
+  <div class="sec">11 — INTERACTIVE PROTOTYPE</div>
+  <div class="h">보험설계사의 업무 흐름은<br>어떻게 달라질까요?</div>
+  <div class="body" style="top:290px">
+    <div class="row" style="gap:48px;height:690px">
+      <div class="col" style="width:760px;gap:20px">
+        <div style="font-size:26px;line-height:40px;color:#C8D2F5"><b style="color:#fff">시나리오</b> 고객 상담을 준비하는 보험설계사가 필요한 영업 도구와 보험 정보를 확인한다.</div>
+        <div class="card" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);padding:22px 28px;color:#fff"><span class="pill" style="background:#2B3C8F;color:#fff;height:34px;font-size:19px">FLOW 01</span><div style="font-size:23px;margin-top:10px">홈 → 주요 영업 도구 → 보험조회·분석</div></div>
+        <div class="card" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);padding:22px 28px;color:#fff"><span class="pill" style="background:#2B3C8F;color:#fff;height:34px;font-size:19px">FLOW 02</span><div style="font-size:23px;margin-top:10px">홈 → 모홈 AI → 업무 목적 선택 → 질문 → 답변·한계 안내</div></div>
+        <div class="card" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);padding:22px 28px;color:#fff"><span class="pill" style="background:#2B3C8F;color:#fff;height:34px;font-size:19px">FLOW 03</span><div style="font-size:23px;margin-top:10px">잠긴 자료 발견 → 혜택 확인 → 요금제 비교 → 무료 체험</div></div>
+        <table class="t mini" style="color:#C8D2F5;margin-top:4px"><tr><td style="border-color:rgba(255,255,255,.14)">00–15초</td><td style="border-color:rgba(255,255,255,.14)">상황 설명 · 개선된 홈</td><td style="border-color:rgba(255,255,255,.14)">15–50초</td><td style="border-color:rgba(255,255,255,.14)">영업 도구 · AI 활용</td></tr><tr><td style="border:0">50–65초</td><td style="border:0">프리미엄 혜택 확인</td><td style="border:0">65–75초</td><td style="border:0">핵심 개선 요약</td></tr></table>
+      </div>
+      <div class="col" style="flex:1;gap:20px">
+        <div class="row" style="gap:24px;flex:1">
+          <div class="ph-box" style="flex:1">[PROTOTYPE VIDEO INSERT]<br><span style="font-size:20px;font-weight:400;color:#8F9BC9">60–90초 MP4</span></div>
+          <img class="ph" src="assets/tobe-home.png" style="height:520px;align-self:center">
+        </div>
+        <div class="ph-box" style="height:96px;font-size:23px">[PROTOTYPE URL INSERT]</div>
+      </div>
+    </div>
+  </div>
+  <div class="fn" style="bottom:48px">※ 구현되지 않은 기능은 시뮬레이션입니다. 고객 정보는 가상 데이터를 사용했습니다. 기본 발표는 녹화 영상, 프로토타입은 질의응답에서 시연합니다.</div>
+  <div class="pn"><span>MOHOM UX/UI 개선 제안</span><span>12</span></div>
+</section>
+
+<!-- ============ 13 IMPACT ============ -->
+<section class="slide" id="s13">
+  <div class="sec">12 — EXPECTED IMPACT & VALIDATION</div>
+  <div class="h">업무 효율과 비즈니스 성과를<br>함께 검증하겠습니다.</div>
+  <div class="body" style="top:290px">
+    <div class="row" style="gap:36px">
+      <div class="col" style="width:760px;gap:20px">
+        <table class="t"><tr><th>사용자 가치 (기대 방향)</th><th style="width:120px">방향</th></tr>
+          <tr><td>주요 기능 발견율</td><td class="up">↑ 증가</td></tr><tr><td>기능 진입 소요 시간</td><td class="dn">↓ 감소</td></tr><tr><td>과업 완료율</td><td class="up">↑ 증가</td></tr><tr><td>잘못된 메뉴 진입</td><td class="dn">↓ 감소</td></tr><tr><td>AI 활용·구독 혜택 이해도</td><td class="up">↑ 증가</td></tr></table>
+        <table class="t"><tr><th>비즈니스 가치 (기대 방향)</th><th style="width:120px">방향</th></tr>
+          <tr><td>영업 도구 이용률 · 반복 방문율</td><td class="up">↑ 증가</td></tr><tr><td>AI 첫 질문 전송률 · 재사용률</td><td class="up">↑ 증가</td></tr><tr><td>무료 체험·유료 구독 전환율</td><td class="up">↑ 증가</td></tr></table>
+      </div>
+      <div class="col" style="flex:1;gap:16px">
+        <div class="card bg" style="padding:20px 26px"><span class="pill">1</span> <b style="font-size:23px;margin-left:8px">사용자 인터뷰</b><div style="font-size:20px;line-height:30px;color:#475467;margin-top:6px">실제 설계사 업무·기능 사용 빈도·불편·유료 이용 이유 확인</div></div>
+        <div class="card bg" style="padding:20px 26px"><span class="pill">2</span> <b style="font-size:23px;margin-left:8px">사용성 테스트</b><div style="font-size:20px;line-height:30px;color:#475467;margin-top:6px">설계사 5~8명, AS-IS/TO-BE 비교, 동일 과제·교차 배정, 성공·시간·오클릭·피드백</div></div>
+        <div class="card bg" style="padding:20px 26px"><span class="pill">3</span> <b style="font-size:23px;margin-left:8px">서비스 데이터 분석</b><div style="font-size:20px;line-height:30px;color:#475467;margin-top:6px">배포 후 이벤트 기반 분석 · A/B 테스트</div><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><span class="chip g" style="height:38px;font-size:17px">home_view</span><span class="chip g" style="height:38px;font-size:17px">sales_tool_click</span><span class="chip g" style="height:38px;font-size:17px">ai_question_submit</span><span class="chip g" style="height:38px;font-size:17px">premium_trial_start</span><span class="chip g" style="height:38px;font-size:17px">premium_subscribe</span></div></div>
+        <div style="font-size:19px;line-height:28px;color:#475467"><b style="color:var(--tx)">Guardrail</b> 기존 콘텐츠 이용률 · 구독 취소·환불률 · 고객 문의·오류율</div>
+      </div>
+    </div>
+  </div>
+  <div class="fn" style="bottom:46px;color:#B42318">※ 내부 행동 데이터와 사용자 인터뷰가 없는 상태의 개선 제안입니다. 모든 기대 효과는 검증이 필요한 가설이며, 실제 측정 성과가 아닙니다.</div>
+  <div class="pn"><span>MOHOM UX/UI 개선 제안</span><span>13</span></div>
+</section>
+
+<!-- ============ 14 ROADMAP ============ -->
+<section class="slide" id="s14">
+  <div class="sec">13 — IMPLEMENTATION ROADMAP</div>
+  <div class="h">기존 서비스의 가치를 유지하면서<br>검증 가능한 단위로 개선하겠습니다.</div>
+  <div class="body" style="top:290px">
+    <div class="row" style="gap:20px">
+      <div class="card bg" style="flex:1;padding:26px 28px"><span class="pill">PHASE 1 · Quick Wins</span><ul class="b sm" style="margin-top:14px"><li style="font-size:20px;line-height:29px">홈 영업 도구 진입점</li><li style="font-size:20px;line-height:29px">고정 구독 배너 노출 방식</li><li style="font-size:20px;line-height:29px">정보 위계·UI 일관성·UX Writing</li></ul></div>
+      <div class="card bg" style="flex:1;padding:26px 28px"><span class="pill">PHASE 2 · Core Experience</span><ul class="b sm" style="margin-top:14px"><li style="font-size:20px;line-height:29px">업무 중심 홈·메뉴 분류</li><li style="font-size:20px;line-height:29px">AI 업무별 진입 구조</li><li style="font-size:20px;line-height:29px">프리미엄 혜택 비교 경험</li></ul></div>
+      <div class="card bg" style="flex:1;padding:26px 28px"><span class="pill">PHASE 3 · Optimization</span><ul class="b sm" style="margin-top:14px"><li style="font-size:20px;line-height:29px">자주 쓰는·최근 기능 개인화</li><li style="font-size:20px;line-height:29px">AI와 영업 도구 연결</li><li style="font-size:20px;line-height:29px">행동 데이터 기반 반복 개선</li></ul></div>
+    </div>
+    <table class="t mini" style="margin-top:22px"><tr><th>개선 항목</th><th>Impact</th><th>Effort</th><th style="width:100px">우선순위</th></tr>
+      <tr><td>홈 영업 도구 진입점 · 구독 배너 노출 개선</td><td>High / Medium</td><td>Low~Medium / Low</td><td><b style="color:var(--pri)">P0</b></td></tr>
+      <tr><td>메뉴 구조 정리 · AI 목적별 진입 · 구독 혜택 비교</td><td>High</td><td>Medium</td><td><b style="color:var(--pri)">P1</b></td></tr>
+      <tr><td>개인화 기능</td><td>Medium~High</td><td>High</td><td><b style="color:var(--pri)">P2</b></td></tr></table>
+    <div style="margin-top:20px;background:var(--navy);color:#fff;border-radius:22px;padding:26px 40px"><div style="font-size:32px;line-height:46px;font-weight:700">기능을 더 많이 보여주는 서비스에서,<br>필요한 업무를 더 쉽게 수행할 수 있는 서비스로.</div></div>
+  </div>
+  <div class="fn" style="bottom:46px">※ Impact·Effort는 외부 관점의 추정이며, 실제 개발 범위와 내부 데이터를 확인한 뒤 조정합니다.</div>
+  <div class="pn"><span>MOHOM UX/UI 개선 제안</span><span>14</span></div>
+</section>
+
+<!-- ============ APPENDIX ============ -->
+<section class="slide navy" id="a0">
+  <div style="position:absolute;left:96px;top:380px;font-size:120px;font-weight:800;letter-spacing:-.03em">Appendix</div>
+  <div style="position:absolute;left:96px;top:540px;font-size:30px;line-height:48px;color:#C8D2F5">면접 질의응답을 위한 보조 자료<br>A01 AS-IS Audit · A02 TO-BE Screens · A03 Design System · A04 Edge Cases<br>A05 UX Writing · A06 Usability Test · A07 Decision Log · A08 Prototype</div>
+</section>
+
+<section class="slide" id="a1">
+  <div class="sec">A01 — AS-IS UX AUDIT</div><div class="h" style="font-size:42px">기존 앱의 주요 화면 6개</div>
+  <div class="body" style="top:200px;bottom:70px"><div class="row" style="gap:20px;justify-content:space-between">
+    <div class="col" style="width:270px"><div style="height:620px;overflow:hidden;border-radius:24px"><img class="asis" src="assets/asis-home.jpg" style="width:270px"></div><b style="font-size:24px;margin-top:12px">홈</b></div>
+    <div class="col" style="width:270px"><div style="height:620px;overflow:hidden;border-radius:24px"><img class="asis" src="assets/asis-community.jpg" style="width:270px"></div><b style="font-size:24px;margin-top:12px">커뮤니티</b></div>
+    <div class="col" style="width:270px"><div style="height:620px;overflow:hidden;border-radius:24px"><img class="asis" src="assets/asis-ai.jpg" style="width:270px"></div><b style="font-size:24px;margin-top:12px">AI</b></div>
+    <div class="col" style="width:270px"><div style="height:620px;overflow:hidden;border-radius:24px"><img class="asis" src="assets/asis-resources.jpg" style="width:270px"></div><b style="font-size:24px;margin-top:12px">자료실</b></div>
+    <div class="col" style="width:270px"><div style="height:620px;overflow:hidden;border-radius:24px"><img class="asis" src="assets/asis-menu.jpg" style="width:270px"></div><b style="font-size:24px;margin-top:12px">메뉴</b></div>
+    <div class="col" style="width:270px"><div style="height:620px;overflow:hidden;border-radius:24px"><img class="asis" src="assets/asis-premium.jpg" style="width:270px"></div><b style="font-size:24px;margin-top:12px">프리미엄 소개</b></div>
+  </div></div>
+  <div class="fn" style="bottom:40px">※ 신규 베이직 계정 캡처. 계정 이름·프로필·작성자 정보는 마스킹했습니다.</div>
+  <div class="pn"><span>APPENDIX</span><span>A01</span></div>
+</section>
+
+<section class="slide" id="a2">
+  <div class="sec">A02 — TO-BE SCREENS</div><div class="h" style="font-size:42px">개선 화면 6개 (프로토타입 캡처)</div>
+  <div class="body" style="top:200px;bottom:70px"><div class="row" style="gap:20px;justify-content:space-between">
+    <div class="col" style="width:270px;align-items:center"><img class="ph flat" src="assets/tobe-home.png" style="height:585px"><b style="font-size:24px;margin-top:14px">홈</b></div>
+    <div class="col" style="width:270px;align-items:center"><img class="ph flat" src="assets/tobe-com.png" style="height:585px"><b style="font-size:24px;margin-top:14px">커뮤니티</b></div>
+    <div class="col" style="width:270px;align-items:center"><img class="ph flat" src="assets/tobe-ai.png" style="height:585px"><b style="font-size:24px;margin-top:14px">AI</b></div>
+    <div class="col" style="width:270px;align-items:center"><img class="ph flat" src="assets/tobe-res.png" style="height:585px"><b style="font-size:24px;margin-top:14px">자료실</b></div>
+    <div class="col" style="width:270px;align-items:center"><img class="ph flat" src="assets/tobe-menu.png" style="height:585px"><b style="font-size:24px;margin-top:14px">메뉴</b></div>
+    <div class="col" style="width:270px;align-items:center"><img class="ph flat" src="assets/tobe-sheet.png" style="height:585px"><b style="font-size:24px;margin-top:14px">멤버십 비교</b></div>
+  </div></div>
+  <div class="pn"><span>APPENDIX</span><span>A02</span></div>
+</section>
+
+<section class="slide" id="a3">
+  <div class="sec">A03 — DESIGN SYSTEM DETAIL</div><div class="h" style="font-size:42px">토큰 체계: Primitive → Semantic → Component</div>
+  <div class="body" style="top:200px"><div class="row" style="gap:36px">
+    <div class="col" style="flex:1;gap:20px">
+      <div><div class="lb">PRIMITIVE · BLUE</div><div class="row" style="gap:6px"><div class="sw" style="width:84px;background:#EEF2FF;color:#2540C4">50</div><div class="sw" style="width:84px;background:#E0E7FF;color:#2540C4">100</div><div class="sw" style="width:84px;background:#4F6BFF;color:#fff">500</div><div class="sw" style="width:84px;background:#3454E8;color:#fff">600</div><div class="sw" style="width:84px;background:#2540C4;color:#fff">700</div><div class="sw" style="width:84px;background:#1E319F;color:#fff">800</div><div class="sw" style="width:84px;background:#17256F;color:#fff">900</div></div></div>
+      <table class="t mini"><tr><th>Semantic</th><th>값</th></tr><tr><td>color.action.primary</td><td>blue-700 #2540C4</td></tr><tr><td>color.bg.canvas / surface</td><td>#F8F9FC / #FFFFFF</td></tr><tr><td>color.text.primary / secondary</td><td>#111827 / #4B5563</td></tr><tr><td>color.border.default</td><td>#E5E8EF</td></tr><tr><td>멤버십 Basic / Premium / Premium+</td><td>회색 / 블루 연한 / 네이비</td></tr></table>
+    </div>
+    <div class="col" style="flex:1;gap:20px">
+      <table class="t mini"><tr><th>Type</th><th>Size / Line</th><th>Weight</th></tr><tr><td>Heading H2</td><td>24 / 34</td><td>700</td></tr><tr><td>Title M</td><td>16 / 24</td><td>600</td></tr><tr><td>Body L / M</td><td>16 / 26 · 14 / 22</td><td>400</td></tr><tr><td>Label M / S</td><td>14 / 20 · 12 / 18</td><td>600 / 500</td></tr></table>
+      <table class="t mini"><tr><th>Layout</th><th>값</th></tr><tr><td>프레임 · 여백 · 간격</td><td>390×844 · 20 · 4px 기반</td></tr><tr><td>Radius</td><td>8 / 12 / 16 / 24 / full</td></tr><tr><td>터치 영역 · 대비 목표</td><td>44px 이상 · WCAG 2.2 AA</td></tr><tr><td>Safe Area</td><td>상단 54 · 하단 34 (iPhone)</td></tr></table>
+    </div></div></div>
+  <div class="pn"><span>APPENDIX</span><span>A03</span></div>
+</section>
+
+<section class="slide" id="a4">
+  <div class="sec">A04 — EDGE CASES</div><div class="h" style="font-size:42px">고려한 예외 상황과 프로토타입 반영 여부</div>
+  <div class="body" style="top:200px"><table class="t"><tr><th>상황</th><th style="width:220px">프로토타입</th><th>처리 방향</th></tr>
+    <tr><td>베이직 / 프리미엄 / 프리미엄+</td><td><b style="color:var(--pri)">구현</b></td><td>등급별 홈 카드·잠금·AI 모델 표시 전환</td></tr>
+    <tr><td>AI 사용량 제한</td><td><b style="color:var(--pri)">구현</b></td><td>남은 횟수 표시 → 한도 도달 시 입력 잠금 + 비차단 안내</td></tr>
+    <tr><td>기능 접근 권한 제한</td><td><b style="color:var(--pri)">구현</b></td><td>잠긴 자료 선택 시 이용 조건·요금 안내 시트</td></tr>
+    <tr><td>검색 결과 없음</td><td><b style="color:var(--pri)">구현</b></td><td>안내 문구와 대안 제시</td></tr>
+    <tr><td>AI 응답 지연</td><td>부분 구현</td><td>"답변을 준비하고 있어요" 표시 · 중단 기능은 미구현</td></tr>
+    <tr><td>무료 체험 중 · 구독 만료</td><td>미구현</td><td>체험 종료일·결제 예정 안내, 만료 시 접근 범위 안내 필요</td></tr>
+    <tr><td>네트워크 오류</td><td>미구현</td><td>오류 원인 + 다시 시도 버튼 (디자인시스템 정의)</td></tr></table></div>
+  <div class="pn"><span>APPENDIX</span><span>A04</span></div>
+</section>
+
+<section class="slide" id="a5">
+  <div class="sec">A05 — UX WRITING</div><div class="h" style="font-size:42px">기능 이름과 안내 문구 원칙: 행동 중심, 같은 기능은 같은 이름</div>
+  <div class="body" style="top:200px"><table class="t"><tr><th>AS-IS</th><th>TO-BE</th><th>이유</th></tr>
+    <tr><td>영업 Tool</td><td>보험 영업 도구</td><td>용어 일관성</td></tr>
+    <tr><td>신청하기</td><td>프리미엄 신청하기</td><td>무엇을 신청하는지 명시</td></tr>
+    <tr><td>AI 답변 확인하기</td><td>AI에게 질문하기</td><td>행동 중심</td></tr>
+    <tr><td>자료실 전체보기</td><td>영업자료 전체 보기</td><td>대상 명확화</td></tr>
+    <tr><td>내 홈페이지를 공유만 하세요</td><td>내 홈페이지를 고객에게 공유하세요</td><td>대상과 행동을 구체화</td></tr>
+    <tr><td>(오류) 잘못된 요청입니다</td><td>정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요</td><td>사용자 탓으로 표현하지 않음</td></tr></table></div>
+  <div class="pn"><span>APPENDIX</span><span>A05</span></div>
+</section>
+
+<section class="slide" id="a6">
+  <div class="sec">A06 — USABILITY TEST PLAN</div><div class="h" style="font-size:42px">AS-IS와 TO-BE를 같은 과제로 비교합니다</div>
+  <div class="body" style="top:200px"><div class="row" style="gap:36px">
+    <div class="col" style="flex:1.2;gap:16px">
+      <div class="card bg" style="padding:22px 28px"><span class="pill">Task 01</span><div style="font-size:23px;margin-top:8px">보험조회·분석 기능을 찾아 실행해 주세요.</div></div>
+      <div class="card bg" style="padding:22px 28px"><span class="pill">Task 02</span><div style="font-size:23px;margin-top:8px">간병인 보험 관련 정보를 AI에서 찾아주세요.</div></div>
+      <div class="card bg" style="padding:22px 28px"><span class="pill">Task 03</span><div style="font-size:23px;margin-top:8px">프리미엄 혜택과 이용 조건을 확인해 주세요.</div></div>
+    </div>
+    <div class="col" style="flex:1;gap:14px"><div class="lb">MEASUREMENT</div>
+      <table class="t mini"><tr><td>과업 성공 · 소요 시간</td></tr><tr><td>첫 클릭 정확도 · 오류(오클릭) 횟수</td></tr><tr><td>사용자 확신도 · 정성 피드백</td></tr></table>
+      <div style="font-size:20px;line-height:30px;color:#475467">설계사 5~8명 · 순서 교차 배정 · 가상 데이터 사용 · <b style="color:var(--tx)">테스트 전 결과 수치는 기재하지 않음</b></div></div>
+  </div></div>
+  <div class="pn"><span>APPENDIX</span><span>A06</span></div>
+</section>
+
+<section class="slide" id="a7">
+  <div class="sec">A07 — DESIGN DECISION LOG</div><div class="h" style="font-size:42px">결정마다 이유와 감수한 트레이드오프를 기록했습니다</div>
+  <div class="body" style="top:200px"><table class="t"><tr><th>결정</th><th>이유</th><th>트레이드오프</th></tr>
+    <tr><td>기존 하단 탭 유지</td><td>학습 비용 최소화</td><td>구조 변경 범위 제한</td></tr>
+    <tr><td>업무 도구 상단 배치</td><td>기능 접근성 개선 가설</td><td>홍보 영역 노출 감소 가능</td></tr>
+    <tr><td>AI 중앙 진입점 유지</td><td>기존 서비스 정체성 유지</td><td>탭 공간 사용(돌출은 정리)</td></tr>
+    <tr><td>맥락형 구독 제안</td><td>업무와 구독 가치 연결</td><td>전체 노출량 감소 가능</td></tr>
+    <tr><td>기존 브랜드 컬러 유지</td><td>브랜드 연속성</td><td>시각적 변경 범위 제한</td></tr></table></div>
+  <div class="pn"><span>APPENDIX</span><span>A07</span></div>
+</section>
+
+<section class="slide" id="a8">
+  <div class="sec">A08 — PROTOTYPE IMPLEMENTATION</div><div class="h" style="font-size:42px">실제로 사용한 도구와 구현 범위</div>
+  <div class="body" style="top:200px"><div class="row" style="gap:36px">
+    <div class="card bg" style="flex:1;padding:30px"><div class="lb">TOOLS</div><ul class="b"><li>AI 보조 프로토타이핑 (Claude Code)</li><li>HTML · CSS · JavaScript 웹 프로토타입</li><li>Lucide 아이콘 · Pretendard</li></ul></div>
+    <div class="card" style="flex:1;padding:30px;border-color:var(--pri)"><div class="lb">구현한 것</div><ul class="b sm"><li>5개 탭 화면과 등급(베이직·프리미엄·프리미엄+)별 전환</li><li>잠금 → 멤버십 비교 시트, 요금 계산기</li><li>AI 질문·답변·한도 도달 흐름</li><li>iOS 상태바·하단 안전 영역 반영</li></ul></div>
+    <div class="card" style="flex:1;padding:30px"><div class="lb">구현하지 않은 것</div><ul class="b sm"><li>실제 결제·인증·보험 데이터 연동</li><li>AI 모델 응답 (샘플 문구)</li><li>답변 출처·기준일, 관련 도구 이동</li><li>사용성 테스트·분석 이벤트 수집</li></ul></div>
+  </div></div>
+  <div class="pn"><span>APPENDIX</span><span>A08</span></div>
+</section>
+
+<script>
+if(location.hash.match(/^#[sa]\d+$/)){document.querySelectorAll('.slide').forEach(s=>s.style.display=('#'+s.id===location.hash)?'':'none');document.body.style.background='#fff'}
+</script>
+</body>
+</html>
