@@ -2023,29 +2023,62 @@ details.calc[open]>summary{border-bottom:1px solid #EEF0F4;margin-bottom:12px}
 .it-vs .vc{right:16px;bottom:auto;top:104px;width:164px;padding:8px;box-shadow:0 6px 16px rgba(17,24,39,.14)}
 .it-vs .vc span.vchip{position:absolute;top:-12px;right:10px;margin:0;height:24px;padding:0 10px 0 8px;gap:4px;border-radius:12px;background:#2535C5;color:#fff;font-size:12px;line-height:24px;font-weight:600;box-shadow:0 2px 6px rgba(37,53,197,.3)}
 
-/* v27 모바일 명함 중심 개편 */
-.mc{display:flex;align-items:center;gap:14px;background:#2535C5;color:#fff;border-radius:16px;padding:16px;text-align:left}
-.mc .av{flex:none;width:52px;height:52px;border-radius:50%;background-size:260% auto;background-position:46% 9%;border:2px solid rgba(255,255,255,.5)}
-.mc small{display:block;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.06em;opacity:.8}
-.mc b{display:block;font-size:18px;line-height:26px;font-weight:700;letter-spacing:-.02em}
-.mc span{display:block;font-size:13px;line-height:19px;opacity:.85}
-.it-hv{position:relative;height:392px;margin-top:24px}
-.it-hv>img{position:absolute;right:20px;top:0;width:190px;border-radius:20px;border:1px solid #D7DEFF;background:#fff;box-shadow:0 6px 20px rgba(37,53,197,.12)}
-.it-hv .mc{position:absolute;left:0;top:206px;width:176px;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;box-shadow:0 8px 20px rgba(37,53,197,.28)}
+/* v28 프리미엄 혜택 정리: 화이트 중심, Hero 에만 연한 배경 */
+.task{padding:26px 4px 12px;min-height:104px}
+.mc{background:#fff;border:1px solid #DFE3EC;border-radius:12px;padding:16px 20px;text-align:left;color:#111827}
+.mc .ml{font-size:11px;line-height:16px;font-weight:700;letter-spacing:.06em;color:#2535C5}
+.mc .mp{display:flex;align-items:center;gap:12px;margin-top:10px}
+.mc .av{flex:none;width:52px;height:52px;border-radius:50%;background-color:#F4F5F9;background-size:260% auto;background-position:46% 9%}
+.mc b{display:block;font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.01em}
+.mc .mp span{display:block;font-size:13px;line-height:19px;color:#667085}
+.mc .mt{margin-top:12px;padding-top:12px;border-top:1px solid #DFE3EC;font-size:13px;line-height:19px;color:#475467}
+.it-hero{margin:-20px -20px 0;padding:28px 20px;background:#EBEFFE}
+.it-hero small{font-size:13px;line-height:18px;font-weight:600;color:#2535C5}
+.it-hero h2{font-size:26px;line-height:35px;font-weight:700;letter-spacing:-.02em;margin:8px 0 0}
+.it-hero p{font-size:15px;line-height:23px;margin:12px 0 0}
+.it-hv{position:relative;height:244px;margin-top:20px}
+.it-hv .pg{position:absolute;right:0;top:0;width:176px;height:244px;border-radius:14px;border:1px solid #D7DEFF;background-color:#fff;background-size:100% auto;background-position:top}
+.it-hv .mc{position:absolute;left:0;bottom:0;width:174px;padding:12px 14px;box-shadow:0 4px 12px rgba(17,24,39,.08);border-color:#D7DEFF}
+.it-hv .mc .mp{margin-top:6px;gap:10px}
 .it-hv .mc .av{width:40px;height:40px}
-.it-hv .mc b{font-size:16px;line-height:22px}
-.it-mc{margin-top:20px}
-.it-mcs{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:13px;line-height:20px;font-weight:500;color:#2535C5}
-.it-cn{margin-top:20px;position:relative}
-.it-cn img{display:block;width:100%;border-radius:14px;border:1px solid #E8EBF1}
-.it-cn .vchip{position:absolute;top:-12px;right:10px;display:flex;align-items:center;gap:4px;height:24px;padding:0 10px 0 8px;border-radius:12px;background:#2535C5;color:#fff;font-size:12px;line-height:24px;font-weight:600;box-shadow:0 2px 6px rgba(37,53,197,.3)}
-.hpd-mc{margin-top:20px}
-.hpd-mc>p{font-size:14px;line-height:21px;color:#475467;margin:12px 0 0}
-.hpd-mc .btn{margin-top:12px;min-height:44px;height:44px;border-radius:10px;background:transparent;border:1px solid #A8B4E8;color:#2535C5;font-size:15px;font-weight:600;width:100%}
-.hpd-f{list-style:none;margin:20px 0 0;padding:0;counter-reset:f}
-.hpd-f li{display:flex;align-items:center;gap:12px;font-size:14px;line-height:21px;color:#111827;padding:11px 0;border-top:1px solid #E8EBF1}
-.hpd-f li::before{counter-increment:f;content:counter(f);flex:none;width:22px;height:22px;border-radius:50%;background:#EBEFFE;color:#2535C5;font-size:12px;font-weight:700;display:grid;place-items:center}
-.hpd-s{font-size:12px;line-height:18px;color:#667085;margin:10px 0 0}
+.it-hv .mc b{font-size:15px;line-height:22px}
+.it-hv .mc .mt{margin-top:8px;padding-top:8px;font-size:12px;line-height:18px}
+.it-ex{display:block;margin-top:12px;font-size:12px;line-height:18px;color:#667085;text-align:left}
+.it-pv{margin-top:16px;min-height:44px;height:44px;border-radius:10px;background:transparent;border:1px solid #A8B4E8;color:#2535C5;font-size:15px;font-weight:600;width:100%}
+.it-s,.it-s.alt{margin:0 -20px;padding:32px 20px 0;background:#fff}
+.it-s h3{font-size:21px;line-height:29px;font-weight:600;letter-spacing:-.01em;margin:0}
+.it-s p{margin:12px 0 0}
+.it-s.last{margin-bottom:-24px;padding-bottom:8px}
+.fl{list-style:none;margin:20px 0 0;padding:0}
+.fl>li{padding:16px 0;border-top:1px solid #DFE3EC}
+.fl>li:first-child{border-top:0;padding-top:0}
+.fl b{display:block;font-size:16px;line-height:24px;font-weight:600;color:#111827}
+.fl span.d{display:block;font-size:14px;line-height:21px;color:#475467;margin-top:2px}
+.cpv{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border:1px solid #DFE3EC;border-radius:12px;background:#fff}
+.cpv img{flex:none;width:88px;height:auto;border-radius:8px;display:block}
+.cpv small{display:block;font-size:11px;line-height:16px;color:#667085}
+.cpv strong{word-break:keep-all;display:block;font-size:14px;line-height:21px;font-weight:500;color:#111827;margin-top:2px}
+.it-b li{font-size:15px;line-height:22px;font-weight:500;min-height:46px;padding:12px 0;border-top:0;border-bottom:1px solid #DFE3EC;gap:12px}
+.it-b li:last-child{border-bottom:0}
+.it-b li i{color:#475467}
+.pvw{padding-top:4px}
+.pvw .sb-seg{margin:0}
+.pvw .pn{font-size:12px;line-height:18px;color:#667085;margin:12px 0 0}
+.pvw .mc{margin-top:20px}
+.pvw .pa{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.pvw .pa .btn{width:100%;min-height:44px;border-radius:10px;font-size:15px;font-weight:600}
+.hpv{margin-top:20px;border:1px solid #DFE3EC;border-radius:16px;overflow:hidden;background:#fff}
+.hpv-ph{height:220px;background-color:#F4F5F9;background-size:100% auto;background-position:top}
+.hpv-b{padding:16px 20px 20px;text-align:center}
+.hpv-b b{display:block;font-size:20px;line-height:28px;font-weight:600}
+.hpv-b p{font-size:14px;line-height:21px;color:#475467;margin:8px 0 0}
+.hpv-s{display:flex;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hpv-s em{font-style:normal;font-size:12px;line-height:18px;color:#475467;background:#F4F5F9;border-radius:9px;padding:1px 10px}
+.hpv-a{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.hpv-a button{min-height:44px;border-radius:10px;font-size:14px;font-weight:600;background:#2535C5;color:#fff}
+.hpv-a button+button{background:#EBEFFE;color:#2535C5}
+.hpv-l{list-style:none;margin:16px 0 0;padding:0;text-align:left}
+.hpv-l li{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:14px;color:#111827;border-top:1px solid #DFE3EC}
 
 /* v26 선택 요금제 열 강조 (유아이볼: 선택한 플랜 열을 밝은 면으로, 나머지는 톤 다운) */
 .bl.t3l .tr{column-gap:0;padding:0;min-height:56px;align-items:stretch}
@@ -2166,7 +2199,7 @@ main:has(#s-ai.on){padding:0;overflow:hidden;display:flex;flex-direction:column;
 .msr>i{color:#667085}
 
 /* v30: 내 홈페이지 프리미엄 라벨 (배경 없는 텍스트) */
-.task #tkBadge{position:absolute;top:8px;right:10px;height:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:11px;line-height:14px;font-weight:500;color:#2535C5}
+.task #tkBadge{position:absolute;top:6px;right:6px;height:16px;padding:1px 6px;border:0;border-radius:4px;background:#EBEFFE;box-shadow:none;font-size:10px;line-height:14px;font-weight:500;color:#2535C5}
 
 </style>
 </head>
@@ -2585,13 +2618,10 @@ function renderSub(keep){
     <p class="pnote">해지 및 환불 조건은 이용약관에서 확인할 수 있어요.</p>
     <div class="plist2 flat"><button onclick="openTSheet('terms')"><span>상세 이용 조건 및 추가 비용</span><i data-lucide="chevron-right" width="16" height="16"></i></button><button onclick="openTSheet('faq')"><span>자주 묻는 질문</span><i data-lucide="chevron-right" width="16" height="16"></i></button></div>`;
 
-  const mcard=`<div class="mc"><div class="av" style="background-image:url(${HPIMG})"></div><div><small>MOHOM</small><b>김모홈</b><span>보험멘토</span></div></div>`;
-  const SHARE_SVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
-  const intro=`<section class="it-hero"><small>모홈 프리미엄</small><h2 style="margin-top:8px">나를 소개하는 명함,<br>고객과 연결되는<br>나만의 홈페이지</h2><p>첫 상담부터 상담 이후의 고객 관리까지,<br>나만의 영업 공간을 만들어 보세요.</p><div class="it-hv"><img src="${HPIMG}" alt="영업 홈페이지 예시 화면">${mcard}</div><span class="it-ex">서비스 예시 화면이에요. 이름과 연락처는 가상 정보예요.</span><button class="btn sec it-pv" onclick="openHpDetail()">영업 홈페이지 미리보기</button></section>
-    <section class="it-s"><h3>고객에게 나를 소개하세요</h3><p>모바일 명함과 홈페이지 링크를 공유해<br>고객에게 나를 소개할 수 있어요.</p><div class="it-mc">${mcard}<div class="it-mcs">${SHARE_SVG}명함 · 홈페이지 링크 공유</div></div></section>
-    <section class="it-s alt"><h3>고객이 필요할 때<br>다시 찾아올 수 있도록</h3><p>고객이 홈페이지에서 필요한 보험 서비스를<br>확인하고 상담을 요청할 수 있어요.</p><ul class="it-flow"><li><b>1</b>홈페이지 방문</li><li><b>2</b>필요한 서비스 확인 · 보험 조회, 보험금 청구</li><li><b>3</b>상담 연결</li></ul></section>
-    <section class="it-s"><h3>상담이 끝나도<br>고객과 꾸준히 소통하세요</h3><p>전문 콘텐츠와 고객 이벤트로<br>고객에게 새로운 소식을 전할 수 있어요.</p><div class="it-cn"><img src="${CNCARD}" alt="공유 예시 카드뉴스: 혈당 관리, 저당 디저트로 시작해 보세요"><span class="vchip">${SHARE_SVG}고객에게 공유</span></div><div class="it-ve" style="margin-top:12px">카드뉴스 예시</div></section>
-    <section class="it-s alt last"><h3>보험 영업에 필요한<br>업무 도구까지</h3><ul class="it-b"><li><i data-lucide="sparkles" width="20" height="20"></i>모홈 AI</li><li><i data-lucide="file-check" width="20" height="20"></i>보험금 청구</li><li><i data-lucide="heart-pulse" width="20" height="20"></i>메디컬 보장분석</li><li><i data-lucide="folder-open" width="20" height="20"></i>영업자료</li><li><i data-lucide="book-open" width="20" height="20"></i>아카데미</li></ul><h3 style="margin-top:36px">내 업무에 맞는<br>요금제를 선택하세요</h3></section>`;
+  const mcard=`<div class="mc"><div class="ml">MOHOM</div><div class="mp"><div class="av" style="background-image:url(${HPIMG})"></div><div><b>김모홈</b><span>보험멘토</span></div></div><div class="mt">010-0000-0000</div></div>`;
+  const intro=`<section class="it-hero"><small>모홈 프리미엄</small><h2>고객과 연결되는<br>나만의 영업 공간</h2><p>모바일 명함부터 영업 홈페이지까지,<br>고객과의 관계를 이어가세요.</p><div class="it-hv"><div class="pg" style="background-image:url(${HPIMG})" role="img" aria-label="영업 홈페이지 예시 화면"></div>${mcard}</div><span class="it-ex">서비스 예시 화면이에요.</span><button class="btn sec it-pv" onclick="openHpDetail()">서비스 미리보기</button></section>
+    <section class="it-s"><h3>첫 만남부터<br>상담 이후까지</h3><ul class="fl"><li><b>모바일 명함 공유</b><span class="d">고객에게 나를 간편하게 소개하세요.</span></li><li><b>영업 홈페이지</b><span class="d">고객이 필요할 때 상담을 요청할 수 있어요.</span></li><li><b>콘텐츠 공유</b><span class="d">보험 소식과 고객 이벤트로 꾸준히 소통하세요.</span><div class="cpv"><img src="${CNCARD}" alt=""><div><small>건강 · 카드뉴스</small><strong>혈당 관리, 저당 디저트로 시작해 보세요.</strong></div></div></li></ul></section>
+    <section class="it-s last"><h3>보험 영업에 필요한<br>업무 도구</h3><p>상담 준비부터 보험 분석까지,<br>업무에 필요한 도구를 이용해 보세요.</p><ul class="it-b"><li><i data-lucide="sparkles" width="20" height="20"></i>모홈 AI</li><li><i data-lucide="file-check" width="20" height="20"></i>보험금 청구</li><li><i data-lucide="heart-pulse" width="20" height="20"></i>메디컬 보장분석</li><li><i data-lucide="folder-open" width="20" height="20"></i>영업자료</li><li><i data-lucide="book-open" width="20" height="20"></i>아카데미</li></ul></section>`;
   const showTabs=mode!=='manage';
   const tab=showTabs?subTab:'cmp';
   const cmpBody=`<div class="sb-hero"><h2>${head[0]}</h2>${head[1]?`<p>${head[1]}</p>`:''}</div>${bills}${cmp}${calcSec}${pay}<p class="note">프로토타입의 결제 조건은 시뮬레이션이에요. 실제 결제는 발생하지 않아요.</p><div style="height:8px"></div>`;
@@ -2609,12 +2639,15 @@ function renderSub(keep){
   bindStk();
 }
 /* 내 홈페이지 상세 소개 (AS-IS 홈페이지 마케팅 콘텐츠 재구성) */
-function openHpDetail(){
-  window._subY=$('#ovB').scrollTop;
-  const F=[['users','모바일 명함','나의 전문성과 연락처를 고객에게 전달해요.'],['book-open','전문 콘텐츠','내 이름으로 생성된 전문 콘텐츠를 공유해요.'],['file-check','보험 조회·청구','고객에게 필요한 보험 서비스를 제공해요.'],['messages-square','문의 게시판','고객의 문의를 확인하고 답변해요.'],['gift','고객 이벤트','고객과 소통할 수 있는 접점을 만들어요.']];
-  const mc=`<div class="mc"><div class="av" style="background-image:url(${HPIMG})"></div><div><small>MOHOM</small><b>김모홈</b><span>보험멘토 · 010-0000-0000</span></div></div>`;
-  const body=`<div class="hpd"><small>모바일 명함 · 영업 홈페이지</small><h2>고객에게 나를 소개하는<br>모바일 명함</h2><p>명함을 공유해 고객에게 나를 소개할 수 있어요.</p><div class="hpd-mc">${mc}<button class="btn" onclick="toast('시연용 화면이에요. 실제 공유는 실행되지 않아요')">명함 공유해 보기</button><ul class="hpd-f"><li>모바일 명함 확인</li><li>명함 공유</li><li>고객이 홈페이지 확인</li><li>상담 및 서비스 이용</li></ul><p class="hpd-s">시연용 화면이에요. 가상의 이름과 연락처를 사용해요.</p></div><div class="hpd-i"><img src="${HPIMG}" alt="실제 내 홈페이지 화면 예시"></div><ul class="hpd-l">${F.map(f=>`<li><i data-lucide="${f[0]}" width="24" height="24"></i><div><b>${f[1]}</b><span>${f[2]}</span></div></li>`).join('')}</ul></div>`;
-  showOv('내 홈페이지',body,`<button class="btn pri" onclick="hpCompare()">요금제 비교하기</button>`,hpBack);
+function openHpDetail(tab){
+  if(!tab)window._subY=$('#ovB').scrollTop;
+  const t=tab||'card';window._hpTab=t;
+  const mc=`<div class="mc"><div class="ml">MOHOM</div><div class="mp"><div class="av" style="background-image:url(${HPIMG})"></div><div><b>김모홈</b><span>보험멘토</span></div></div><div class="mt">010-0000-0000</div></div>`;
+  const demo="toast('시연용 화면이에요. 실제로 연결되지 않아요')";
+  const card=`${mc}<div class="pa"><button class="btn out" onclick="toast('시연용 화면이에요. 실제로 공유되지 않아요')">명함 공유해 보기</button><button class="btn pri" onclick="openHpDetail('home')">고객이 보는 홈페이지 확인</button></div>`;
+  const home=`<div class="hpv"><div class="hpv-ph" style="background-image:url(${HPIMG})" role="img" aria-label="설계사 프로필 사진"></div><div class="hpv-b"><b>김모홈</b><p>안녕하세요. 보험멘토 김모홈 입니다.<br>보험에 대해 끊임없이 고민하고 공부하는 보험인 입니다.</p><div class="hpv-s"><em>인스타그램</em><em>유튜브</em><em>카카오톡</em></div><div class="hpv-a"><button onclick="${demo}">전화 문의하기</button><button onclick="${demo}">문자 문의하기</button></div><ul class="hpv-l"><li>보험 조회<i data-lucide="chevron-right" width="16" height="16"></i></li><li>보험금 청구<i data-lucide="chevron-right" width="16" height="16"></i></li></ul></div></div>`;
+  const body=`<div class="pvw"><div class="sb-seg" role="tablist"><button role="tab" aria-selected="${t==='card'}" class="${t==='card'?'on':''}" onclick="openHpDetail('card')">모바일 명함</button><button role="tab" aria-selected="${t==='home'}" class="${t==='home'?'on':''}" onclick="openHpDetail('home')">영업 홈페이지</button></div><p class="pn">고객에게 보이는 예시 화면이에요. 가상 프로필과 연락처를 사용해요.</p>${t==='card'?card:home}</div>`;
+  showOv('서비스 미리보기',body,`<button class="btn pri" onclick="hpCompare()">요금제 비교하기</button>`,hpBack);
 }
 function hpBack(){const y=window._subY||0;renderSub();$('#ovB').scrollTop=y}
 function hpCompare(){subTab='cmp';renderSub();$('#ovB').scrollTop=0}
