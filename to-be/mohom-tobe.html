@@ -3045,7 +3045,7 @@ const NEED=['실제 가입 가능 여부','갱신 및 보험료 변동 조건','
 function cmpView(b){
   const ok=Object.keys(PRD).filter(k=>PRD[k].fee<=b*10000).sort((x,y)=>PRD[y].day-PRD[x].day||PRD[x].fee-PRD[y].fee),r=ok[0],P=r&&PRD[r];
   const w=n=>n.toLocaleString()+'원';
-  const head=r?`<p class="rk">${P.nm}을(를) 우선 검토해 보세요.</p><p class="rs">${r==='A'?'희망 예산을 충족하는 예시 상품 중 사용일당이 가장 높아요.':`변경한 예산 범위를 충족하는 예시 상품이에요. 다만 ${PRD.A.co}보다 사용일당은 낮아요.`}</p>`:`<p class="rk">추천 상품이 없어요</p>`;
+  const head=r?`<p class="rk">${P.nm}${/[가-힣]/.test(P.nm.slice(-1))&&(P.nm.charCodeAt(P.nm.length-1)-44032)%28===0?'를':'을'} 우선 검토해 보세요.</p><p class="rs">${r==='A'?'희망 예산을 충족하는 예시 상품 중 사용일당이 가장 높아요.':`변경한 예산 범위를 충족하는 예시 상품이에요. 다만 ${PRD.A.co}보다 사용일당은 낮아요.`}</p>`:`<p class="rk">추천 상품이 없어요</p>`;
   const card=r?`<div class="pc"><div class="ph"><b>${P.nm}</b><em>우선 검토</em></div><div class="fee">${w(P.fee)}<small>월 예상 보험료</small></div><div class="kv"><span>간병인 사용일당</span><b>${P.day*10000>=1e5?(P.day*10000).toLocaleString():''}원</b></div><div class="kv"><span>지급 한도</span><b>${P.lim}</b></div>
     <div class="why"><b>추천 이유</b><ul><li>희망 월 보험료 범위 충족</li>${r==='A'?'<li>예산 내 비교 상품 중 가장 높은 사용일당</li>':`<li class="x">사용일당은 ${PRD.A.co}(15만원)보다 낮음</li>`}</ul></div>
     <button class="aev" aria-expanded="false" onclick="aiEv(this)"><span>추천 근거 확인</span><i data-lucide="chevron-down" width="20" height="20"></i></button>
