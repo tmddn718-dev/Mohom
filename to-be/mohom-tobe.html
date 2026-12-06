@@ -3187,7 +3187,7 @@ const GUIDE=[
 let guideMenu=false;
 function renderGuide(){
   const w=$('#guideWrap');
-  if(guideState==='hidden'){w.innerHTML='';w.style.display='none';return}
+  if(guideState==='hidden'){w.style.display='';w.innerHTML=`<div class="gc2 cl"><button class="gmain" onclick="setGuide('collapsed')"><span class="gtx"><b>모홈 이용 가이드</b></span><span class="gexp">다시 보기</span></button></div>`;return}
   w.style.display='';
   const n=guideSeen.size,tot=GUIDE.length,done=n>=tot,open=guideState==='expanded';
   const title=done?'모든 가이드를 확인했어요':'모홈이 처음이라면?';
@@ -3207,7 +3207,7 @@ function renderGuide(){
 }
 function toggleGMenu(e){e.stopPropagation();guideMenu=!guideMenu;renderGuide()}
 document.addEventListener('click',e=>{if(guideMenu&&!e.target.closest('.gmenu')){guideMenu=false;renderGuide()}});
-function setGuide(s){guideMenu=false;guideState=s;try{localStorage.setItem(GS_KEY,s)}catch(e){}renderGuide();if(s==='hidden')toast('가이드를 숨겼어요. 메뉴의 ‘모홈 이용 가이드’에서 다시 볼 수 있어요')}
+function setGuide(s){guideMenu=false;guideState=s;try{localStorage.setItem(GS_KEY,s)}catch(e){}renderGuide();if(s==='hidden')toast('가이드를 접었어요. 홈의 ‘모홈 이용 가이드’에서 다시 볼 수 있어요')}
 function openGuideHub(){
   showOv('사용 가이드',`<div class="shero"><h2>무엇을 하고 싶으세요?</h2><p>업무 목적을 선택하면 활용 방법을 안내해요.</p></div><div style="height:16px"></div>
    ${GUIDE.map((g,i)=>`<button class="mi" style="background:#fff;border:1px solid var(--n-200);border-radius:var(--radius-md);padding:0 14px;margin-bottom:8px;min-height:60px" onclick="openGuideDetail(${i})"><span class="l">${g.t}</span>${guideSeen.has(i)?'<i data-lucide="circle-check" width="20" height="20" style="color:var(--success)"></i>':'<i data-lucide="chevron-right" class="ch" width="20" height="20"></i>'}</button>`).join('')}

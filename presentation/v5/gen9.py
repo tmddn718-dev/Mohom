@@ -93,37 +93,35 @@ S.append(f"""<section class="slide" style="padding-top:112px"><div class="k">BAC
 {col('02','DECIDE','구독 가치 판단','어떤 요금제가 나의 업무에<br>더 도움이 될까?')}
 {col('03','TRUST','AI 정보 판단','AI가 제안한 정보를<br>어떤 근거로 판단할 수 있을까?')}</div>
 <div class="abs" style="left:112px;top:800px;width:1696px;background:#EBEFFE;border-radius:20px;padding:36px 48px;font-size:30px;line-height:46px;font-weight:600;color:#2535C5">기존 비즈니스 목적을 유지하면서, 사용자의 이해와 판단을 돕는 방향으로 개선했습니다.</div>
-<div class="note abs" style="left:112px;top:952px;width:1696px">공개 사용자 후기와 기존 화면 분석을 바탕으로 한 설계 가설입니다. 내부 이용 데이터와 직접 사용자 인터뷰는 확보하지 못했습니다.</div></section>""")
+</section>""")
 
 # 03 DISCOVER
 S.append(f"""<section class="slide"><div class="k">DISCOVER · HOME</div><h1>처음 사용하는 설계사도<br>핵심 업무를 빠르게 파악하도록</h1>
 <div class="abs" style="left:112px;top:316px">{cap(0,0,'AS-IS').replace('abs','')}<div class="scr" style="width:312px;height:675px;margin-top:14px"><img src="img/m_asis_home.png"></div></div>
 <div class="abs" style="left:504px;top:316px">{cap(0,0,'TO-BE','to').replace('abs','')}<div class="scr" style="width:312px;height:675px;margin-top:14px">
-<div class="abs" style="left:3.5%;right:3.5%;top:33.5%;height:32%;border:3px solid #2535C5;border-radius:14px;z-index:2"></div>
-<div class="abs" style="left:3.5%;right:3.5%;top:68.2%;height:6.5%;border:3px solid #2535C5;border-radius:14px;z-index:2"></div>
+<div class="abs" style="left:2%;right:2%;top:29.5%;height:36.5%;border:3px solid #2535C5;border-radius:14px;z-index:2"></div>
+<div class="abs" style="left:2%;right:2%;top:67.6%;height:7.6%;border:3px solid #2535C5;border-radius:14px;z-index:2"></div>
 <img src="img/w_home.png"></div></div>
 {badge(838,404,1)}{badge(838,706,2)}
 <div class="abs" style="left:976px;top:372px;width:832px">
 {pt('01','핵심 업무 중심의 구성','내 고객 · 보험금 청구 · 보험조회·분석 등 대표 업무 6개를 홈 상단에 먼저 보여줍니다.')}
 {pt('02','선택해서 보는 사용 가이드','‘모홈이 처음이라면?’을 펼쳐 기능의 활용 목적을 확인하고 실제 화면으로 이동합니다. 기존 사용자의 업무 진입은 방해하지 않습니다.')}
 {pt('03','업무 화면으로 바로 연결','내 고객, 보험료 비교 등 핵심 업무 상세 화면으로 이어집니다.')}</div>
-<div class="note abs" style="left:976px;top:952px">고객 정보·일정은 시연용 가상 데이터입니다.</div></section>""")
+</section>""")
 
 # 04 BUSINESS BALANCE
 S.append(f"""<section class="slide"><div class="k">BUSINESS BALANCE</div><h1>비즈니스 노출은 유지하되,<br>서비스 탐색을 방해하지 않도록</h1>
 {cap(112,316,'AS-IS · 지속적인 노출')}
 <img class="abs" src="img/asis_bar_clean.png" style="left:112px;top:364px;width:760px;border-radius:14px">
 <img class="abs" src="img/asis_cta_clean.png" style="left:112px;top:508px;width:760px;border-radius:14px">
-<div class="note abs" style="left:112px;top:656px;width:760px">광고·프로모션 배너와 상시 구독 CTA를 함께 노출하는 구조</div>
 {cap(1048,316,'TO-BE · 맥락에 따른 노출','to')}
 <img class="abs" src="img/z_premcard.png" style="left:1048px;top:364px;width:640px;border-radius:14px;border:1px solid #DFE3EC">
-<div class="note abs" style="left:1048px;top:752px;width:760px">핵심 업무 아래에서 프리미엄 가치를 소개 · 상세 화면에서는 고정 CTA 유지</div>
 <div class="abs" style="left:112px;top:800px;width:1696px;height:1px;background:#DFE3EC"></div>
 <div class="abs" style="left:112px;top:840px;width:1696px;display:grid;grid-template-columns:repeat(3,1fr);gap:64px">
 <div><div style="font-size:30px;line-height:40px;font-weight:700;color:#2535C5">Preserve</div><div style="margin-top:10px;font-size:24px;line-height:36px;color:#475467">기존 비즈니스 목적 유지</div></div>
 <div><div style="font-size:30px;line-height:40px;font-weight:700;color:#2535C5">Prioritize</div><div style="margin-top:10px;font-size:24px;line-height:36px;color:#475467">업무와 콘텐츠의 우선순위 조정</div></div>
 <div><div style="font-size:30px;line-height:40px;font-weight:700;color:#2535C5">Contextualize</div><div style="margin-top:10px;font-size:24px;line-height:36px;color:#475467">사용 맥락에 따른 구독 유도</div></div></div>
-<div class="note abs" style="left:112px;top:984px;width:1696px">구독 전환에 미치는 영향은 검증 전이며, 향후 핵심 업무 진입 시간과 프리미엄 상세 진입률 등으로 확인할 계획입니다.</div></section>""")
+</section>""")
 
 # 05 DECIDE
 H5=560;CX=[112,700,1288]
@@ -134,7 +132,7 @@ S.append(f"""<section class="slide"><div class="k">DECIDE · PREMIUM</div><h1>�
 {win('sub_intro.png',700,364,520,0,0,300,780,round(H5*780/520))}
 {cap(1288,316,'TO-BE 02 · 요금제 비교','to')}
 {win('sub_cmp.png',1288,364,520,0,0,300,780,round(H5*780/520))}
-<div class="abs" style="left:112px;top:956px;width:1696px;display:flex;gap:28px;align-items:baseline;font-size:24px;line-height:36px;color:#2535C5;font-weight:600"><span>가치 이해</span><span style="color:#B6C0F5">→</span><span>서비스 경험</span><span style="color:#B6C0F5">→</span><span>요금제 비교</span><span style="color:#B6C0F5">→</span><span>구독 판단</span><span class="note" style="margin-left:40px;font-weight:400">미리보기 인터랙션은 프로토타입에서 · 가격과 체험 조건은 시뮬레이션 값</span></div></section>""")
+<div class="abs" style="left:112px;top:956px;width:1696px;display:flex;gap:28px;align-items:baseline;font-size:24px;line-height:36px;color:#2535C5;font-weight:600"><span>가치 이해</span><span style="color:#B6C0F5">→</span><span>서비스 경험</span><span style="color:#B6C0F5">→</span><span>요금제 비교</span><span style="color:#B6C0F5">→</span><span>구독 판단</span></div></section>""")
 
 # 06 TRUST
 H6=560
@@ -145,7 +143,7 @@ S.append(f"""<section class="slide"><div class="k">TRUST · EXPLAINABLE AI</div>
 {win('v9_ai_rec.png',700,364,520,0,0,215,780,round(H6*780/520))}
 {cap(1288,316,'TO-BE 02 · 상품 비교와 추가 확인','to')}
 {win('v9_ai_tbl.png',1288,364,520,0,0,215,780,round(H6*780/520))}
-<div class="abs" style="left:112px;top:956px;width:1696px;display:flex;gap:56px;align-items:baseline;font-size:24px;line-height:36px;color:#2535C5;font-weight:600"><span>추천 이유</span><span>근거 데이터</span><span>추가 확인 조건</span><span class="note" style="margin-left:24px;font-weight:400">상품명은 실제 판매 상품 예시이며 보험료·보장 수치는 시연용 가상 데이터입니다.</span></div></section>""")
+<div class="abs" style="left:112px;top:956px;width:1696px;display:flex;gap:56px;align-items:baseline;font-size:24px;line-height:36px;color:#2535C5;font-weight:600"><span>추천 이유</span><span>근거 데이터</span><span>추가 확인 조건</span></div></section>""")
 
 # 07 PROTOTYPE
 def sc(n,t,sec,d):
@@ -159,7 +157,7 @@ S.append(f"""<section class="slide"><div class="k">INTERACTIVE PROTOTYPE</div><h
 {sc('02','구독 가치 판단','20초','프리미엄 혜택 → 명함·홈페이지 미리보기 → 요금제 비교')}
 {sc('03','AI 추천 근거 확인','35초','보험 비교 질문 → 추천 이유·근거 → 조건 변경 → 추천 결과 변경')}
 <div style="border-top:1px solid #DFE3EC;padding-top:28px;display:flex;justify-content:space-between;align-items:center"><a href="{URL}" style="text-decoration:none"><div style="font-size:32px;line-height:42px;font-weight:600;color:#2535C5">프로토타입 직접 열어보기 ↗</div><div style="margin-top:6px;font-size:22px;line-height:30px;color:#667085">mohom.vercel.app</div></a><div id="qr" style="width:120px;height:120px"></div></div></div>
-<div class="note abs" style="left:112px;top:976px">AI 응답·결제·고객 데이터는 시연용 샘플이며, 실제 모홈 서비스와 연동되지 않습니다.</div></section>""")
+</section>""")
 
 # 08 CLOSING
 S.append("""<section class="slide" style="padding:0;background:#F4F5F9">
