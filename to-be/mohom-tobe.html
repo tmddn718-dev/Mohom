@@ -2971,9 +2971,9 @@ function aiLocked(){return tier==='pre'&&remainAI()<=0}
 const MODEL_S={basic:'AI Lite',pre:'AI Plus',plus:'AI Max'};
 function renderUsage(){
   const u=$('#usage'),c=$('#composer'),q=$('#q'),left=remainAI();
-  if(tier==='pre'){u.style.display='';u.className='usage'+(left>0&&left<=3?' warn':'');
-    u.innerHTML=`<span class="l"><i data-lucide="clock" width="16" height="16"></i>${left>0?'이번 달 AI Plus 남은 질문 <b>'+left+'회</b>':'이번 달 질문을 모두 사용했어요'}</span>`}
-  else{u.style.display='none';u.innerHTML=''}
+  u.style.display='';u.className='usage'+(tier==='pre'&&left>0&&left<=3?' warn':'');
+  const msg=tier==='pre'?(left>0?'이번 달 AI Plus 남은 질문 <b>'+left+'회</b>':'이번 달 질문을 모두 사용했어요'):tier==='plus'?'AI Max <b>무제한</b> 이용 중':'AI Lite <b>기본 제공</b> 이용 중';
+  u.innerHTML=`<span class="l"><i data-lucide="${tier==='plus'?'infinity':'clock'}" width="16" height="16"></i>${msg}</span>`;
   const lock=aiLocked();
   c.classList.toggle('locked',lock);q.disabled=lock;
   q.placeholder=lock?'이번 달 질문 한도에 도달했어요.':(aiMode==='chat'?'추가로 궁금한 내용을 입력하세요.':'보험 업무에 대해 질문해 보세요.');
