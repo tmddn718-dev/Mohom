@@ -3176,6 +3176,7 @@ function renderShare(){
 /* ===== 선택형 사용 가이드 (BeginnerGuide: Expanded / Collapsed / Hidden) ===== */
 const GS_KEY='mohom_guide_state';
 const GSEEN_KEY='mohom_guide_seen';
+try{localStorage.removeItem(GS_KEY);localStorage.removeItem(GSEEN_KEY)}catch(e){} // 시연용: 페이지를 열 때마다 초기 상태에서 시작
 let guideSeen=(()=>{try{return new Set(JSON.parse(localStorage.getItem(GSEEN_KEY)||'[]'))}catch(e){return new Set()}})();
 let guideState=(()=>{try{return localStorage.getItem(GS_KEY)||'collapsed'}catch(e){return 'collapsed'}})();
 const GUIDE=[
