@@ -125,7 +125,7 @@ S.append(f'''<section class="slide"><div class="k">02 · WORKFLOW</div><h1 class
 
 # 05 PREMIUM
 def cap(x,y,t,c=''):return f'<div class="lb {c} abs" style="left:{x}px;top:{y}px">{t}</div>'
-HW=490;HCY=340;HCH=930;CMW=440;CCY=330;CCH=966
+HW=490;HCY=332;HCH=970;CMW=440;CCY=330;CCH=966
 S.append(f'''<section class="slide"><div class="k">03 · PREMIUM</div><h1>개인 브랜딩의 가치를,<br>구독의 이유로.</h1>
 {cap(112,284,'AS-IS · 구독 신청 유도')}
 <img class="abs" src="img/asis_bar_clean.png" style="left:112px;top:322px;width:480px;border-radius:12px"><img class="abs" src="img/asis_cta_clean.png" style="left:112px;top:409px;width:480px;border-radius:12px">
@@ -148,11 +148,11 @@ S.append(f'''<section class="slide"><div class="k">04 · AI</div><h1>질문 전�
 <div class="abs" style="left:112px;top:296px"><div class="lb" style="margin-bottom:14px">AS-IS</div><div class="scr" style="width:{ASIS_W}px;height:{ASIS_H}px;border-radius:28px 28px 0 0;border-bottom:0"><img src="img/m_asis_ai.png" style="height:auto;object-fit:initial"></div></div>
 <div class="abs" style="left:448px;top:338px;width:1px;height:620px;background:#DFE3EC"></div>
 <div class="abs" style="left:488px;top:296px"><div class="lb to" style="margin-bottom:14px">TO-BE 01 · 최초 진입</div><div class="scr" style="width:287px;height:621px"><img src="img/ai_intro.png"></div></div>
-<div class="abs" style="left:808px;top:296px"><div class="lb to" style="margin-bottom:14px">TO-BE 02 · 대화 진행</div><div class="scr" style="width:287px;height:621px"><img src="img/ai_chat.png"></div></div>
+<div class="abs" style="left:808px;top:296px"><div class="lb to" style="margin-bottom:14px">TO-BE 02 · 근거 기반 추천</div><div class="scr" style="width:287px;height:621px"><img src="img/ai_chat.png"></div></div>
 <div class="abs" style="left:1232px;top:296px;width:576px"><div class="lb" style="margin-bottom:28px">DESIGN DECISIONS</div>
-{dc('01','질문 탐색 지원','보험 업무에 맞는 추천 질문을 제공했습니다.')}
-{dc('02','사용자 제어','질문을 확인·수정한 뒤 직접 전송합니다.')}
-{dc('03','상태별 UI 분리','대화가 시작되면 질문과 답변에 집중하도록 구성했습니다.')}
+{dc('01','조건 확인과 비교','반영한 조건을 보여주고, 희망 보험료를 바꾸면 추천이 달라집니다.')}
+{dc('02','근거 확인','추천 이유와 근거, 추가 확인 조건을 구분해 직접 판단하도록 돕습니다.')}
+{dc('03','업무 연결','보험료 비교와 고객 안내문 작성으로 이어집니다.')}
 <div class="hair" style="margin:36px 0 24px"></div><div class="lb to" style="margin-bottom:10px">EXPECTED IMPACT · 가설</div><div style="font-size:22px;line-height:33px;color:#475467">첫 질문을 시작하는 부담을 줄이고, 대화 중 필요한 정보에 집중하도록 지원합니다.</div></div>
 <div class="note abs" style="left:112px;top:966px">AI 답변은 실제 응답이 아닌 시연용 샘플입니다.</div>
 {foot('06')}</section>''')
@@ -166,7 +166,7 @@ S.append(f'''<section class="slide"><div class="k">05 · PROTOTYPE</div><h1>화�
 <div class="note abs" style="left:112px;top:952px">대표 화면 · 링크를 누르거나 QR을 스캔하면 프로토타입이 열립니다.</div>
 <div class="abs" style="left:800px;top:296px;width:1008px">
 <div class="lb" style="margin-bottom:6px">시연 시나리오 · 고객 상담을 준비하는 보험설계사</div>
-{sc('01','업무 현황 확인','홈 → 내 고객 · 오늘 예정된 상담과 관리 업무')}{sc('02','고객 상담 준비','내 고객 → 고객 상세 → 보험조회·분석')}{sc('03','AI 활용','모홈 AI → 추천 질문 → 질문 확인 및 전송')}{sc('04','고객과의 연결','모바일 명함 → 영업 홈페이지 미리보기')}{sc('05','구독 혜택 검토','프리미엄 혜택 → 요금제 비교')}
+{sc('A','개인 브랜딩과 프리미엄 · 15~20초','홈 → 프리미엄 혜택 → 명함·홈페이지 미리보기 → 요금제 비교')}{sc('B','근거 기반 AI 추천 · 30~40초','간병인 보험 비교 질문 → 조건·추천 이유·비교표 → 추천 근거 → 희망 보험료 변경')}{sc('C','실제 업무 연결 · 15~20초','고객 안내문 만들기 → 편집 → 필수 문구 확인 → 검토 → 복사')}
 <div style="border-top:1px solid #DFE3EC;padding-top:16px;font-size:18px;line-height:27px;color:#667085">AI 응답·결제·고객 데이터는 시연용 샘플이며, 실제 모홈 서비스와 연동되지 않습니다.</div>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px"><a href="{URL}" style="display:block;text-decoration:none"><div style="font-size:32px;line-height:42px;font-weight:600;color:#2535C5">프로토타입 직접 열어보기 ↗</div><div style="margin-top:6px;font-size:22px;line-height:30px;color:#667085">mohom.vercel.app</div></a><div id="qr" style="width:120px;height:120px"></div></div></div>
 {foot('07')}</section>''')
