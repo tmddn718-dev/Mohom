@@ -22,7 +22,7 @@
 body{font-family:var(--font-family);background:#E9ECF3;color:var(--color-text-primary);display:flex;justify-content:center;padding:24px 0}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .phone{width:390px;height:844px;background:var(--color-bg-canvas);border-radius:32px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
-@media(max-width:430px){body{padding:0}.phone{width:100vw;height:100vh;border-radius:0}}
+@media(max-width:500px){body{padding:0}.phone{width:100vw;height:100vh;height:100dvh;border-radius:0}}
 .status-spacer{height:var(--safe-top);flex:none;background:var(--n-0)}
 .sb{position:absolute;top:0;left:0;right:0;height:var(--safe-top);z-index:40;pointer-events:none;color:#000;font-weight:600}
 .sb .time{position:absolute;left:0;width:134px;top:18px;text-align:center;font-size:17px;line-height:22px;letter-spacing:-.4px}
@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .homebar{position:absolute;left:0;right:0;bottom:0;height:var(--safe-bottom);z-index:40;pointer-events:none;display:flex;justify-content:center;align-items:flex-end;padding-bottom:8px}
 .homebar i{display:block;width:134px;height:5px;border-radius:3px;background:#000}
 body{flex-direction:column;align-items:center;gap:12px}.mockbar{font-size:12px;color:var(--n-600)}
-@media(max-width:430px){.sb,.homebar,.mockbar{display:none}:root{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}}
+@media(max-width:500px){.sb,.homebar,.mockbar{display:none}:root{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}}
 .hdr{height:var(--header-height);flex:none;background:var(--n-0);display:flex;align-items:center;justify-content:space-between;padding:0 var(--screen-padding)}
 .hdr .logo{font-size:20px;font-weight:800;color:var(--blue-700);letter-spacing:-.5px}
 .hdr .title{font-size:18px;line-height:26px;font-weight:600}
@@ -2374,6 +2374,38 @@ main:has(#s-ai.on){padding:0;overflow:hidden;display:flex;flex-direction:column;
 .gd .ck.on .bx{background:#2535C5;border-color:#2535C5}
 .gdf .btn:disabled{background:#EEF0F4;color:#98A2B3}
 .gdf p{margin:8px 0 0;text-align:center;font-size:13px;color:#667085}
+/* v32 UI/UX 점검 반영 */
+@media(min-width:501px){.phone{height:max(600px,min(844px,calc(100vh - 120px)));flex:none}}
+.ai-jump{right:auto;left:50%;margin-left:-20px}
+body{word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,.rk{text-wrap:balance}
+.task{padding:24px 4px 20px}
+.task #tkBadge{font-size:11px}
+.tr .bv small,.c3 .plp small,.c3 .pld{font-size:12px;line-height:17px}
+.bl.t3l .tr .bv small,.bl.t3l .tr .bv.no b,.bv.no b{color:#667085}
+.seg2 button:not(.on),.pld,.it-ex,.cu .cstat .d{color:#475467}
+.chips .chip{min-height:44px}
+.mp-chg{position:relative}.mp-chg::after{content:"";position:absolute;inset:-4px 0}
+.tabs button{min-width:44px}
+.hdr{position:relative}
+#hdr-page:has(#hback[style*="flex"]) .title{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+#hdr-page:has(#hback[style*="flex"]) .acts{margin-left:auto}
+.ovb>.sec-l:first-child{margin-top:0}
+.sb-seg button:not(.on){color:#475467}
+.ucc .ex,.ucd .ex,.ucc .sb-sub .ex,.ucc .uh .ex{font-size:12px}
+/* v33 모션·인터랙션 */
+.phone button{transition:scale .14s cubic-bezier(.2,0,0,1),background-color .15s,color .15s,border-color .15s,opacity .15s}
+.phone button:not(:disabled):active{scale:.96}
+.phone :is(.btn,.cr,.nrow,.ai-sg,.qr,.gmain,.grow,.plist button,.plist2 button):not(:disabled):active{scale:.985}
+nav.bn button.on .ico{animation:navpop .32s cubic-bezier(.2,0,0,1)}
+@keyframes navpop{0%{scale:.7}60%{scale:1.1}100%{scale:1}}
+.ov.leaving{display:flex;pointer-events:none}
+.ov{box-shadow:-8px 0 24px rgba(17,24,39,.08)}
+.hdr{z-index:2;transition:box-shadow .2s}
+.phone.scrolled .hdr{box-shadow:0 2px 10px rgba(17,24,39,.07)}
+.post .like{font:inherit;min-width:44px;min-height:32px;margin:-8px -8px -8px -12px;color:inherit}
+.post .like[aria-pressed=true]{color:#D92D20;font-weight:600}
+@media (prefers-reduced-motion:reduce){nav.bn button.on .ico{animation:none}.phone button:active{scale:1!important}}
 </style>
 </head>
 <body>
@@ -2449,6 +2481,7 @@ main:has(#s-ai.on){padding:0;overflow:hidden;display:flex;flex-direction:column;
         <div class="tlist" id="partnerList"></div>
       </section>
       <section id="moreWrap">
+        <div class="secrow"><h2>더 둘러보기</h2></div>
         <div class="plist" style="margin-top:0">
           <button onclick="toast('부가수입 서비스로 이동해요 · 프로토타입 시뮬레이션')"><span><b>부가수입</b><small>사고 렌터카 · 신차 할부 · 장기렌트/리스</small></span><i data-lucide="chevron-right" width="16" height="16"></i></button>
           <button onclick="toast('스토어로 이동해요 · 프로토타입 시뮬레이션')"><span><b>스토어</b><small>영업에 필요한 상품을 둘러보세요.</small></span><i data-lucide="chevron-right" width="16" height="16"></i></button>
@@ -2740,7 +2773,7 @@ function cuAllList(){
 function custHome(){
   const T=CUS.filter(c=>c.today);
   const rows=T.map(c=>`<button class="cr" onclick="cuPush(()=>custDetail('${c.id}'))"><span class="tm">${c.today[0]}</span><span class="cuc"><b>${c.n} 고객</b><small>${c.today[1]}</small></span>${cuChev}</button>`).join('');
-  cuView('내 고객',`<div class="dt">12월 5일 토요일</div><h2>오늘의 고객 관리</h2><p class="sub">오늘 확인해야 할 업무를 살펴보세요.</p>
+  cuView('내 고객',`<div class="dt">${todayKo()}</div><h2>오늘의 고객 관리</h2><p class="sub">오늘 확인해야 할 업무를 살펴보세요.</p>
   <div class="cstat"><button class="a" onclick="cuPush(()=>custList('consult'))"><span class="l">예정된 상담</span><span class="n">${T.length}<em>건</em></span><span class="d">오늘 상담 일정</span></button><button onclick="cuPush(()=>custList('manage'))"><span class="l">관리할 고객</span><span class="n">5<em>명</em></span><span class="d">연락 및 후속 관리</span></button></div>
   <div class="csh"><h3>오늘의 상담</h3><button class="lk" onclick="cuPush(()=>custList('consult'))">전체 보기</button></div><div class="clist">${rows}</div>
   <div class="csh"><h3>내 고객 목록</h3><span class="ct">전체 128명</span></div>
@@ -2752,7 +2785,7 @@ function custList(kind){
   const rows=CUS.filter(c=>con?c.today:true).map(c=>con
    ?`<button class="cr" onclick="cuPush(()=>custDetail('${c.id}'))"><span class="tm">${c.today[0]}</span><span class="cuc"><b>${c.n} 고객</b><small>${c.today[1]}</small></span>${cuChev}</button>`
    :`<button class="cr" onclick="cuPush(()=>custDetail('${c.id}'))">${cuAv(40)}<span class="cuc"><b>${c.n}</b><small>${c.task}</small></span>${cuChev}</button>`).join('');
-  cuView(con?'오늘의 상담':'관리할 고객',`<div class="dt">12월 5일 토요일</div><h2>${con?'예정된 상담 3건':'관리할 고객 5명'}</h2><p class="sub">${con?'고객을 선택하면 상담 정보를 확인할 수 있어요.':'연락과 후속 관리가 필요한 고객이에요.'}</p><div class="clist" style="margin-top:20px">${rows}</div>${cuNote}`,'',()=>custList(kind));
+  cuView(con?'오늘의 상담':'관리할 고객',`<div class="dt">${todayKo()}</div><h2>${con?'예정된 상담 3건':'관리할 고객 5명'}</h2><p class="sub">${con?'고객을 선택하면 상담 정보를 확인할 수 있어요.':'연락과 후속 관리가 필요한 고객이에요.'}</p><div class="clist" style="margin-top:20px">${rows}</div>${cuNote}`,'',()=>custList(kind));
 }
 /* --- 고객 상세 --- */
 const CU_TASKS=[['보험조회·분석','chart-no-axes-combined','anaScr'],['보험금 청구','file-check','claimScr'],['고지사항 확인','clipboard-check','discScr'],['보험료 비교','calculator','cmpScr']];
@@ -3284,16 +3317,82 @@ ov.addEventListener('pointerdown',e=>{const r=ov.getBoundingClientRect();if(e.cl
 ov.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
   if(!st.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){st=null;return}if(dx>8)st.on=true}
   if(st.on){st.dx=Math.max(0,dx);ov.style.transition='none';ov.style.transform=`translateX(${st.dx}px)`}});
-const oend=()=>{if(!st)return;const d=st.dx,on=st.on;st=null;ov.style.transition='transform .2s ease';ov.style.transform='';setTimeout(()=>ov.style.transition='',220);if(on&&d>100)backOv()};
+const oend=()=>{if(!st)return;const d=st.dx,on=st.on;st=null;if(on&&d>100){ov.style.transition=ov.style.transform='';window.__from=d;backOv();window.__from=0;return}ov.style.transition='transform .2s ease';ov.style.transform='';setTimeout(()=>ov.style.transition='',220)};
 ov.addEventListener('pointerup',oend);ov.addEventListener('pointercancel',oend);
 
 /* 바텀시트: 상단 영역을 아래로 스와이프 → 닫기 */
-const sh=document.getElementById('sheet');let ss=null;
-sh.addEventListener('pointerdown',e=>{const r=sh.getBoundingClientRect();if(e.clientY-r.top>56)return;ss={y:e.clientY,dy:0};try{sh.setPointerCapture(e.pointerId)}catch(_){}});
-sh.addEventListener('pointermove',e=>{if(!ss)return;ss.dy=Math.max(0,e.clientY-ss.y);sh.style.transition='none';sh.style.transform=`translateY(${ss.dy}px)`});
-const send=()=>{if(!ss)return;const d=ss.dy;ss=null;sh.style.transition='';sh.style.transform='';if(d>90)closeSheet()};
-sh.addEventListener('pointerup',send);sh.addEventListener('pointercancel',send);
+[['sheet',closeSheet],['tsheet',closeTSheet]].forEach(([id,close])=>{
+  const sh=document.getElementById(id);let ss=null;
+  sh.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.clientY-sh.getBoundingClientRect().top>56)return;ss={y:e.clientY,dy:0};try{sh.setPointerCapture(e.pointerId)}catch(_){}});
+  sh.addEventListener('pointermove',e=>{if(!ss)return;ss.dy=Math.max(0,e.clientY-ss.y);sh.style.transition='none';sh.style.transform=`translateY(${ss.dy}px)`});
+  const end=()=>{if(!ss)return;const d=ss.dy;ss=null;sh.style.transition=sh.style.transform='';if(d>90)close()};
+  sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end);
+});
 window.__swipe={attach};
+})();
+</script>
+<script>
+/* ===== 모션: 화면 전환 · 등장 · 마이크로 인터랙션 ===== */
+(()=>{
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const anim=(el,frames,duration=260,delay=0)=>el&&!calm.matches?el.animate(frames,{duration,delay,easing:'cubic-bezier(.2,0,0,1)',fill:'backwards'}):null;
+const rise=(el,delay)=>anim(el,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],300,delay);
+const enter=id=>{const sc=$('#s-'+id);if($('#main').scrollTop>0||id==='ai')anim(sc,[{opacity:0},{opacity:1}],200);else [...sc.children].slice(0,6).forEach((c,i)=>rise(c,i*35))};
+const ov=$('#ov'),phone=$('.phone');let dir=1,leave;
+
+/* 하위 화면: 오른쪽에서 밀고 들어오고, 뒤로 가면 반대로 */
+const _show=showOv;
+showOv=function(title){
+  const open=ov.classList.contains('on'),prev=$('#ovT').textContent;
+  if(leave){leave.cancel();leave=null}ov.classList.remove('leaving');
+  _show.apply(this,arguments);
+  if(!open)anim(ov,[{transform:'translateX(100%)'},{transform:'none'}],320);
+  else if(prev!==title)['#ovB','#ovF','#ovT'].forEach(q=>anim($(q),[{opacity:0,transform:`translateX(${dir*32}px)`},{opacity:1,transform:'none'}]));
+};
+const _close=closeOv;
+closeOv=function(){
+  const open=ov.classList.contains('on');_close();
+  if(!open||calm.matches)return;
+  ov.classList.add('leaving');
+  leave=anim(ov,[{transform:`translateX(${window.__from||0}px)`},{transform:'translateX(100%)'}]);
+  leave.onfinish=()=>{ov.classList.remove('leaving');leave=null};
+};
+const asBack=f=>function(){const d=dir;dir=-1;try{return f.apply(this,arguments)}finally{dir=d}};
+backOv=asBack(backOv);cuPop=asBack(cuPop);
+const _tab=switchSubTab;switchSubTab=function(t){_tab(t);rise($('#ovB'))};
+
+/* 탭 전환 */
+const _go=go;go=function(t){const p=curScr;_go(t);if(p!==t){phone.classList.remove('scrolled');enter(t)}};
+$$('#rtabs button').forEach(b=>b.addEventListener('click',()=>rise($('#rlist'))));
+const _cmp=cmpSet;cmpSet=function(btn,b){_cmp(btn,b);rise(btn.closest('.cmp').querySelector('.cmpv'))};
+
+/* AI 대화: 새 말풍선이 아래에서 올라옴 */
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)rise(n)}))).observe($('#chat'),{childList:true});
+
+/* 스크롤하면 헤더에 그림자 */
+$('#main').addEventListener('scroll',e=>phone.classList.toggle('scrolled',e.target.scrollTop>4),{passive:true});
+
+/* 커뮤니티: 정렬·분류 칩, 좋아요 */
+const chips=$$('#s-com .chips .chip'),posts=[...$$('#s-com .post')],box=$('#s-com'),tail=posts[posts.length-1].nextElementSibling;
+const views=p=>+p.textContent.match(/조회\s*(\d+)/)[1];
+chips.forEach(c=>c.addEventListener('click',()=>{
+  const k=c.textContent.trim();
+  chips.forEach(x=>{x.classList.toggle('sel',x===c);x.setAttribute('aria-pressed',x===c);const i=x.querySelector('svg');if(i)i.style.display='none'});
+  let i=c.querySelector('svg');
+  if(!i){c.insertAdjacentHTML('afterbegin','<i data-lucide="check" width="14" height="14"></i>');lucide.createIcons();i=c.querySelector('svg')}
+  i.style.display='';
+  (k==='인기순'?[...posts].sort((a,b)=>views(b)-views(a)):posts).forEach(p=>box.insertBefore(p,tail));
+  posts.forEach(p=>p.style.display=k.endsWith('순')||p.querySelector('.badge').textContent===k?'':'none');
+  box.querySelectorAll('.post').forEach((p,n)=>rise(p,n*40));
+}));
+posts.forEach(p=>{
+  const old=p.querySelector('.st span'),n=+old.textContent.replace(/\D/g,''),b=document.createElement('button');
+  b.className='like';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','좋아요');b.textContent='♡ '+n;old.replaceWith(b);
+  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'♥ '+(n+1):'♡ '+n;anim(b,[{scale:1},{scale:1.35},{scale:1}],320)};
+});
+
+document.addEventListener('touchstart',()=>{},{passive:true}); // iOS Safari에서 :active 동작
+if(!location.hash)enter('home');
 })();
 </script>
 </body>
