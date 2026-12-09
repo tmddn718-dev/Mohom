@@ -2396,16 +2396,13 @@ h1,h2,h3,.rk{text-wrap:balance}
 .ucc .ex,.ucd .ex,.ucc .sb-sub .ex,.ucc .uh .ex{font-size:12px}
 /* v33 모션·인터랙션 */
 .phone button{transition:scale .14s cubic-bezier(.2,0,0,1),background-color .15s,color .15s,border-color .15s,opacity .15s}
-.phone button:not(:disabled):active{scale:.96}
-.phone :is(.btn,.cr,.nrow,.ai-sg,.qr,.gmain,.grow,.plist button,.plist2 button):not(:disabled):active{scale:.985}
-nav.bn button.on .ico{animation:navpop .32s cubic-bezier(.2,0,0,1)}
-@keyframes navpop{0%{scale:.7}60%{scale:1.1}100%{scale:1}}
-.ov.leaving{display:flex;pointer-events:none}
+.phone button:not(:disabled):active{scale:.98}
+.phone :is(.btn,.cr,.nrow,.ai-sg,.qr,.gmain,.grow,.plist button,.plist2 button):not(:disabled):active{scale:.99}
 .hdr{z-index:2;transition:box-shadow .2s}
 .phone.scrolled .hdr{box-shadow:0 1px 0 var(--n-200)}
 .post .like{font:inherit;min-width:44px;min-height:32px;margin:-8px -8px -8px -12px;color:inherit}
 .post .like[aria-pressed=true]{color:#D92D20;font-weight:600}
-@media (prefers-reduced-motion:reduce){nav.bn button.on .ico{animation:none}.phone button:active{scale:1!important}}
+@media (prefers-reduced-motion:reduce){.phone button:active{scale:1!important}}
 /* v34 배포본 검증 수정 */
 .phone{overflow:clip}
 .sheet{visibility:hidden;transition:transform .3s cubic-bezier(.2,0,0,1),visibility .3s}
@@ -3331,7 +3328,7 @@ ov.addEventListener('pointerdown',e=>{const r=ov.getBoundingClientRect();if(e.cl
 ov.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
   if(!st.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){st=null;return}if(dx>8)st.on=true}
   if(st.on){st.dx=Math.max(0,dx);ov.style.transition='none';ov.style.transform=`translateX(${st.dx}px)`}});
-const oend=()=>{if(!st)return;const d=st.dx,on=st.on;st=null;if(on&&d>100){ov.style.transition=ov.style.transform='';window.__from=d;backOv();window.__from=0;return}ov.style.transition='transform .2s ease';ov.style.transform='';setTimeout(()=>ov.style.transition='',220)};
+const oend=()=>{if(!st)return;const d=st.dx,on=st.on;st=null;if(on&&d>100){ov.style.transition=ov.style.transform='';backOv();return}ov.style.transition='transform .2s ease';ov.style.transform='';setTimeout(()=>ov.style.transition='',220)};
 ov.addEventListener('pointerup',oend);ov.addEventListener('pointercancel',oend);
 
 /* 바텀시트: 상단 영역을 아래로 스와이프 → 닫기 */
@@ -3346,42 +3343,32 @@ window.__swipe={attach};
 })();
 </script>
 <script>
-/* ===== 모션: 화면 전환 · 등장 · 마이크로 인터랙션 ===== */
+/* ===== 모션: 담백한 페이드 전환 · 인터랙션 ===== */
 (()=>{
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
-const anim=(el,frames,duration=260,delay=0)=>el&&!calm.matches?el.animate(frames,{duration,delay,easing:'cubic-bezier(.2,0,0,1)',fill:'backwards'}):null;
-const rise=(el,delay)=>anim(el,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],300,delay);
-const enter=id=>{const sc=$('#s-'+id);if($('#main').scrollTop>0||id==='ai')anim(sc,[{opacity:0},{opacity:1}],200);else [...sc.children].slice(0,6).forEach((c,i)=>rise(c,i*35))};
-const ov=$('#ov'),phone=$('.phone');let dir=1,leave;
+const anim=(el,frames,duration)=>el&&!calm.matches?el.animate(frames,{duration,easing:'ease-out'}):null;
+const fade=el=>anim(el,[{opacity:0},{opacity:1}],180);
+const enter=id=>fade($('#s-'+id));
+const ov=$('#ov'),phone=$('.phone');
 
-/* 하위 화면: 오른쪽에서 밀고 들어오고, 뒤로 가면 반대로 */
+/* 하위 화면: 페이지는 바로 바뀌고 내용만 페이드 (두 화면이 겹쳐 비치지 않게) */
 const _show=showOv;
 showOv=function(title){
   const open=ov.classList.contains('on'),prev=$('#ovT').textContent;
-  if(leave){leave.cancel();leave=null}ov.classList.remove('leaving');
   _show.apply(this,arguments);
-  if(!open)anim(ov,[{transform:'translateX(100%)'},{transform:'none'}],320);
-  else if(prev!==title)['#ovB','#ovF','#ovT'].forEach(q=>anim($(q),[{opacity:0,transform:`translateX(${dir*32}px)`},{opacity:1,transform:'none'}]));
+  if(!open||prev!==title)['#ovB','#ovF','#ovT'].forEach(q=>fade($(q)));
 };
 const _close=closeOv;
-closeOv=function(){
-  const open=ov.classList.contains('on');_close();
-  if(!open||calm.matches)return;
-  ov.classList.add('leaving');
-  leave=anim(ov,[{transform:`translateX(${window.__from||0}px)`},{transform:'translateX(100%)'}]);
-  leave.onfinish=()=>{ov.classList.remove('leaving');leave=null};
-};
-const asBack=f=>function(){const d=dir;dir=-1;try{return f.apply(this,arguments)}finally{dir=d}};
-backOv=asBack(backOv);cuPop=asBack(cuPop);
-const _tab=switchSubTab;switchSubTab=function(t){_tab(t);rise($('#ovB'))};
+closeOv=function(){const open=ov.classList.contains('on');_close();if(open)enter(curScr)};
+const _tab=switchSubTab;switchSubTab=function(t){_tab(t);fade($('#ovB'))};
 
 /* 탭 전환 */
 const _go=go;go=function(t){const p=curScr;_go(t);if(p!==t){phone.classList.remove('scrolled');enter(t)}};
-$$('#rtabs button').forEach(b=>b.addEventListener('click',()=>rise($('#rlist'))));
-const _cmp=cmpSet;cmpSet=function(btn,b){_cmp(btn,b);rise(btn.closest('.cmp').querySelector('.cmpv'))};
+$$('#rtabs button').forEach(b=>b.addEventListener('click',()=>fade($('#rlist'))));
+const _cmp=cmpSet;cmpSet=function(btn,b){_cmp(btn,b);fade(btn.closest('.cmp').querySelector('.cmpv'))};
 
-/* AI 대화: 새 말풍선이 아래에서 올라옴 */
-new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)rise(n)}))).observe($('#chat'),{childList:true});
+/* AI 대화: 새 말풍선 페이드 */
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)fade(n)}))).observe($('#chat'),{childList:true});
 
 /* 스크롤하면 헤더에 그림자 */
 $('#main').addEventListener('scroll',e=>phone.classList.toggle('scrolled',e.target.scrollTop>4),{passive:true});
@@ -3406,12 +3393,12 @@ chips.forEach(c=>c.addEventListener('click',()=>{
   if(!i){c.insertAdjacentHTML('afterbegin','<i data-lucide="check" width="14" height="14"></i>');lucide.createIcons();i=c.querySelector('svg')}
   i.style.display='';
   apply();
-  box.querySelectorAll('.post').forEach((p,n)=>rise(p,n*40));
+  box.querySelectorAll('.post').forEach(fade);
 }));
 posts.forEach(p=>{
   const old=p.querySelector('.st span'),n=+old.textContent.replace(/\D/g,''),b=document.createElement('button');
   b.className='like';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','좋아요');b.textContent='♡ '+n;old.replaceWith(b);
-  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'♥ '+(n+1):'♡ '+n;anim(b,[{scale:1},{scale:1.35},{scale:1}],320)};
+  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'♥ '+(n+1):'♡ '+n};
 });
 
 $('#q').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.isComposing||!matchMedia('(pointer:fine)').matches)return;e.preventDefault();if(!$('#send').disabled)$('#send').click()});
