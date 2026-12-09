@@ -2413,6 +2413,14 @@ nav.bn button.on .ico{animation:navpop .32s cubic-bezier(.2,0,0,1)}
 .sheet.on{visibility:visible}
 .plh{flex-wrap:wrap}.plh b,.plh em{white-space:nowrap}
 .mrow .txtbtn:not(:has(svg)){padding-right:12px}
+/* v35 마감 정리 */
+.mh-st{position:relative;height:auto}.mh-st::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(rgba(235,239,254,0),#EBEFFE 92%)}
+.ai-dock::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:24px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
+.ai-body{padding-bottom:24px}
+.ai-dock .composer textarea{max-height:112px}
+.shero .pill{display:inline-block;font-size:13px;line-height:18px;font-weight:600;color:var(--blue-700)}
+p,em,small,dd{text-wrap:pretty}
+@media(max-width:350px){.mp-sum button{padding:12px 6px}.mp-sum b{font-size:12px}}
 </style>
 </head>
 <body>
@@ -2981,7 +2989,7 @@ function calcView(){
 const calc=calcView;
 /* 하단 시트: 상세 이용 조건 / FAQ */
 function openTSheet(k){
-  const T={terms:['상세 이용 조건 및 추가 비용',`<dl class="dl"><div><dt>추가 청구 비용</dt><dd>프리미엄 건당 ${won(PLANS.pre.xfee)} · 프리미엄 Plus 추가분 ${PLANS.plus.xfee===PLANS.pre.xfee/2?'50% 할인':won(PLANS.plus.xfee)}</dd></div><div><dt>메디컬 보장분석</dt><dd>상품권 장당 ${won(PLANS.pre.med)} (프리미엄 Plus 매월 ${PLANS.plus.medFree}장 무료)</dd></div><div><dt>이용권 지급·갱신</dt><dd>정책 확인 필요</dd></div><div><dt>미사용 이용권 이월</dt><dd>정책 확인 필요</dd></div><div><dt>요금제 변경</dt><dd>정책 확인 필요</dd></div><div><dt>해지 · 환불</dt><dd>이용약관에서 확인해요</dd></div></dl><p class="note">프로토타입 값이에요. 실제 구독 정책 확인 후 교체해요.</p>`],
+  const T={terms:['상세 이용 조건 및 추가 비용',`<dl class="dl"><div><dt>추가 청구 비용</dt><dd>프리미엄 건당 ${won(PLANS.pre.xfee)}<br>프리미엄 Plus 추가분 ${PLANS.plus.xfee===PLANS.pre.xfee/2?'50% 할인':won(PLANS.plus.xfee)}</dd></div><div><dt>메디컬 보장분석</dt><dd>상품권 장당 ${won(PLANS.pre.med)}<br>(프리미엄 Plus 매월 ${PLANS.plus.medFree}장 무료)</dd></div><div><dt>이용권 지급·갱신</dt><dd>정책 확인 필요</dd></div><div><dt>미사용 이용권 이월</dt><dd>정책 확인 필요</dd></div><div><dt>요금제 변경</dt><dd>정책 확인 필요</dd></div><div><dt>해지 · 환불</dt><dd>이용약관에서 확인해요</dd></div></dl><p class="note">프로토타입 값이에요. 실제 구독 정책 확인 후 교체해요.</p>`],
    faq:['자주 묻는 질문',`<div class="sb-faq"><details><summary>무료 체험은 누가 이용할 수 있나요?<i data-lucide="chevron-down" width="18" height="18"></i></summary><p>베이직 회원 중 체험 대상인 경우에만 프리미엄 첫 7일 무료가 적용돼요. 대상 여부는 결제 전 화면에 표시돼요.</p></details><details><summary>체험 중에 해지하면 결제되나요?<i data-lucide="chevron-down" width="18" height="18"></i></summary><p>체험 종료일 전에 해지하면 결제가 시작되지 않아요. 자세한 조건은 이용약관을 확인해 주세요.</p></details><details><summary>보험금 청구 제공량은 언제 갱신되나요?<i data-lucide="chevron-down" width="18" height="18"></i></summary><p>갱신 주기와 적용 단위는 서비스 정책 확인 후 안내해요. (프로토타입 미확정)</p></details></div>`]}[k];
   $('#tsT').textContent=T[0];$('#tsB').innerHTML=T[1];$('#tdim').classList.add('on');$('#tsheet').classList.add('on');lucide.createIcons();
 }
@@ -3021,7 +3029,7 @@ function renderUsage(){
   $('#send').disabled=lock||!q.value.trim();
   lucide.createIcons();
 }
-function autoGrow(){const q=$('#q');q.style.height='auto';q.style.height=Math.min(q.scrollHeight,120)+'px'}
+function autoGrow(){const q=$('#q');q.style.height='auto';q.style.height=Math.min(q.scrollHeight,112)+'px'}
 function aiSync(){
   const chat=aiMode==='chat';
   $('#s-ai').classList.toggle('chat',chat);
@@ -3408,6 +3416,15 @@ posts.forEach(p=>{
 });
 
 $('#q').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.isComposing||!matchMedia('(pointer:fine)').matches)return;e.preventDefault();if(!$('#send').disabled)$('#send').click()});
+const _toast=toast;toast=function(m){
+  _toast(m);
+  const sheet=$('#tsheet.on')||$('#sheet.on'),box=phone.getBoundingClientRect();
+  let h=0;
+  if(sheet)h=sheet.offsetHeight;
+  else if(ov.classList.contains('on'))h=$('#ovF').offsetHeight;
+  else if(curScr==='ai')h=box.bottom-$('#aiDock').getBoundingClientRect().top;
+  $('#toast').style.bottom=h>8?Math.min(h+12,box.height-120)+'px':'';
+};
 document.addEventListener('touchstart',()=>{},{passive:true}); // iOS Safari에서 :active 동작
 if(!location.hash)enter('home');
 })();
