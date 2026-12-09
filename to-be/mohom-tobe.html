@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232339C5'/%3E%3Cpath d='M8 23V9l8 9 8-9v14' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>MOHOM TO-BE Prototype</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
@@ -2406,6 +2407,12 @@ nav.bn button.on .ico{animation:navpop .32s cubic-bezier(.2,0,0,1)}
 .post .like{font:inherit;min-width:44px;min-height:32px;margin:-8px -8px -8px -12px;color:inherit}
 .post .like[aria-pressed=true]{color:#D92D20;font-weight:600}
 @media (prefers-reduced-motion:reduce){nav.bn button.on .ico{animation:none}.phone button:active{scale:1!important}}
+/* v34 배포본 검증 수정 */
+.phone{overflow:clip}
+.sheet{visibility:hidden;transition:transform .3s cubic-bezier(.2,0,0,1),visibility .3s}
+.sheet.on{visibility:visible}
+.plh{flex-wrap:wrap}.plh b,.plh em{white-space:nowrap}
+.mrow .txtbtn:not(:has(svg)){padding-right:12px}
 </style>
 </head>
 <body>
@@ -3171,7 +3178,7 @@ function askAI(text){
     if(aiLocked()){showLimit();const l=$('#limitCard');if(l&&stick)setTimeout(()=>aiToBottom(true),50)}
     renderUsage();aiJumpSync()},900);
 }
-function demoLimit(){aiUsed=AI_LIMIT;setTier('pre');go('ai');limitDismissed=false;showLimit();renderUsage();const l=$('#limitCard');if(l)focusEl(l)}
+function demoLimit(){aiUsed=AI_LIMIT;setTier('pre');aiMode='chat';go('ai');limitDismissed=false;showLimit();renderUsage();const l=$('#limitCard');if(l)focusEl(l)}
 function resetAI(){aiUsed=0;scrollPos.home=0;$('#chat').innerHTML='';aiMode='intro';$('#q').value='';guideState='collapsed';guideSeen=new Set();try{localStorage.removeItem(GS_KEY);localStorage.removeItem(GSEEN_KEY)}catch(e){}setTier('basic');go('home')}
 
 /* ===== 자료실 / 메뉴 ===== */
@@ -3375,14 +3382,23 @@ $('#main').addEventListener('scroll',e=>phone.classList.toggle('scrolled',e.targ
 /* 커뮤니티: 정렬·분류 칩, 좋아요 */
 const chips=$$('#s-com .chips .chip'),posts=[...$$('#s-com .post')],box=$('#s-com'),tail=posts[posts.length-1].nextElementSibling;
 const views=p=>+p.textContent.match(/조회\s*(\d+)/)[1];
+const find=$('#s-com .search input'),none=document.createElement('p');
+none.className='note';none.style.cssText='text-align:center;padding:48px 0';none.textContent='검색 결과가 없어요. 다른 키워드나 분류를 선택해 보세요.';none.hidden=true;box.insertBefore(none,tail);
+let pick='최신순';
+const apply=()=>{
+  const w=find.value.trim().toLowerCase();
+  (pick==='인기순'?[...posts].sort((a,b)=>views(b)-views(a)):posts).forEach(p=>box.insertBefore(p,none));
+  posts.forEach(p=>p.style.display=(pick.endsWith('순')||p.querySelector('.badge').textContent===pick)&&p.textContent.toLowerCase().includes(w)?'':'none');
+  none.hidden=posts.some(p=>p.style.display!=='none');
+};
+find.addEventListener('input',apply);
 chips.forEach(c=>c.addEventListener('click',()=>{
-  const k=c.textContent.trim();
+  pick=c.textContent.trim();
   chips.forEach(x=>{x.classList.toggle('sel',x===c);x.setAttribute('aria-pressed',x===c);const i=x.querySelector('svg');if(i)i.style.display='none'});
   let i=c.querySelector('svg');
   if(!i){c.insertAdjacentHTML('afterbegin','<i data-lucide="check" width="14" height="14"></i>');lucide.createIcons();i=c.querySelector('svg')}
   i.style.display='';
-  (k==='인기순'?[...posts].sort((a,b)=>views(b)-views(a)):posts).forEach(p=>box.insertBefore(p,tail));
-  posts.forEach(p=>p.style.display=k.endsWith('순')||p.querySelector('.badge').textContent===k?'':'none');
+  apply();
   box.querySelectorAll('.post').forEach((p,n)=>rise(p,n*40));
 }));
 posts.forEach(p=>{
@@ -3391,6 +3407,7 @@ posts.forEach(p=>{
   b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'♥ '+(n+1):'♡ '+n;anim(b,[{scale:1},{scale:1.35},{scale:1}],320)};
 });
 
+$('#q').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.isComposing||!matchMedia('(pointer:fine)').matches)return;e.preventDefault();if(!$('#send').disabled)$('#send').click()});
 document.addEventListener('touchstart',()=>{},{passive:true}); // iOS Safari에서 :active 동작
 if(!location.hash)enter('home');
 })();
